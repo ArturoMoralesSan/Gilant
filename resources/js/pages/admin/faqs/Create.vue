@@ -62,7 +62,7 @@ defineOptions({
     >
         <PageHeader
             title="Nueva pregunta"
-            description="Registra una pregunta frecuente para orientar a los clientes de Industrias Husky."
+            description="Registra una pregunta frecuente para orientar a los clientes de Grupo Gilant."
             section="Preguntas frecuentes"
             :icon="CircleHelp"
             :action-icon="ArrowLeft"

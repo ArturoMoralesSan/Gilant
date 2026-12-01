@@ -146,15 +146,15 @@ onUnmounted(() => {
 <template>
     <div
         v-if="items.length"
-        class="husky-gallery"
+        class="gilant-gallery"
         @mouseenter="pauseAutoplay"
         @mouseleave="resumeAutoplay"
         @focusin="pauseAutoplay"
         @focusout="handleFocusOut"
     >
-        <div class="husky-gallery-viewport">
+        <div class="gilant-gallery-viewport">
             <Swiper
-                class="husky-gallery-swiper"
+                class="gilant-gallery-swiper"
                 :modules="modules"
                 :loop="hasMultipleImages"
                 :slides-per-view="1"
@@ -169,7 +169,7 @@ onUnmounted(() => {
                 <SwiperSlide
                     v-for="(item, index) in items"
                     :key="`${item.src}-${index}`"
-                    class="husky-gallery-slide"
+                    class="gilant-gallery-slide"
                     :aria-hidden="currentIndex !== index"
                 >
                     <img
@@ -183,11 +183,11 @@ onUnmounted(() => {
 
             <div
                 v-if="hasMultipleImages"
-                class="husky-gallery-controls"
+                class="gilant-gallery-controls"
             >
                 <button
                     type="button"
-                    class="husky-gallery-arrow"
+                    class="gilant-gallery-arrow"
                     aria-label="Imagen anterior"
                     @click="previous"
                 >
@@ -196,7 +196,7 @@ onUnmounted(() => {
 
                 <button
                     type="button"
-                    class="husky-gallery-arrow"
+                    class="gilant-gallery-arrow"
                     aria-label="Imagen siguiente"
                     @click="next"
                 >
@@ -204,18 +204,18 @@ onUnmounted(() => {
                 </button>
             </div>
 
-            <div class="husky-gallery-counter">
+            <div class="gilant-gallery-counter">
                 {{ String(currentIndex + 1).padStart(2, '0') }}
                 <span>/</span>
                 {{ String(items.length).padStart(2, '0') }}
             </div>
         </div>
 
-        <div class="husky-gallery-footer">
-            <Transition name="husky-gallery-fade" mode="out-in">
+        <div class="gilant-gallery-footer">
+            <Transition name="gilant-gallery-fade" mode="out-in">
                 <p
                     :key="currentIndex"
-                    class="husky-gallery-description"
+                    class="gilant-gallery-description"
                 >
                     {{ items[currentIndex]?.alt }}
                 </p>
@@ -223,7 +223,7 @@ onUnmounted(() => {
 
             <div
                 v-if="hasMultipleImages"
-                class="husky-gallery-dots"
+                class="gilant-gallery-dots"
                 aria-label="Seleccionar fotografía"
             >
                 <button
@@ -241,18 +241,18 @@ onUnmounted(() => {
         </div>
     </div>
 
-    <div v-else class="husky-gallery-empty">
+    <div v-else class="gilant-gallery-empty">
         No hay imágenes disponibles.
     </div>
 </template>
 
 <style scoped>
-.husky-gallery {
+.gilant-gallery {
     width: 100%;
     height: 100%;
 }
 
-.husky-gallery-viewport {
+.gilant-gallery-viewport {
     position: relative;
     width: 100%;
     height: 100%;
@@ -260,23 +260,23 @@ onUnmounted(() => {
     background: #d9ded1;
 }
 
-.husky-gallery-swiper {
+.gilant-gallery-swiper {
     width: 100%;
     height: 100%;
 }
 
-.husky-gallery-swiper :deep(.swiper-wrapper) {
+.gilant-gallery-swiper :deep(.swiper-wrapper) {
     height: 100%;
 }
 
-.husky-gallery-slide {
+.gilant-gallery-slide {
     position: relative;
     width: 100%;
     height: 100%;
     overflow: hidden;
 }
 
-.husky-gallery-slide img {
+.gilant-gallery-slide img {
     display: block;
     width: 100%;
     height: 100%;
@@ -286,11 +286,11 @@ onUnmounted(() => {
     -webkit-user-drag: none;
 }
 
-.husky-gallery:hover .husky-gallery-slide[aria-hidden="false"] img {
+.gilant-gallery:hover .gilant-gallery-slide[aria-hidden="false"] img {
     transform: scale(1.035);
 }
 
-.husky-gallery-controls {
+.gilant-gallery-controls {
     position: absolute;
     z-index: 5;
     inset: 0;
@@ -301,7 +301,7 @@ onUnmounted(() => {
     pointer-events: none;
 }
 
-.husky-gallery-arrow {
+.gilant-gallery-arrow {
     display: grid;
     width: 37px;
     height: 37px;
@@ -316,12 +316,12 @@ onUnmounted(() => {
     transition: background .25s ease, transform .25s ease;
 }
 
-.husky-gallery-arrow:hover {
+.gilant-gallery-arrow:hover {
     background: rgba(25, 44, 36, .85);
     transform: scale(1.06);
 }
 
-.husky-gallery-counter {
+.gilant-gallery-counter {
     position: absolute;
     z-index: 5;
     right: 18px;
@@ -337,12 +337,12 @@ onUnmounted(() => {
     pointer-events: none;
 }
 
-.husky-gallery-counter span {
+.gilant-gallery-counter span {
     margin: 0 5px;
     opacity: .6;
 }
 
-.husky-gallery-footer {
+.gilant-gallery-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -350,14 +350,14 @@ onUnmounted(() => {
     padding: 15px 3px 0;
 }
 
-.husky-gallery-description {
+.gilant-gallery-description {
     margin: 0;
-    color: var(--husky-muted);
+    color: var(--page-muted);
     font-size: 11px;
     line-height: 1.6;
 }
 
-.husky-gallery-dots {
+.gilant-gallery-dots {
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -365,7 +365,7 @@ onUnmounted(() => {
     gap: 7px;
 }
 
-.husky-gallery-dots button {
+.gilant-gallery-dots button {
     width: 7px;
     height: 7px;
     padding: 0;
@@ -376,51 +376,51 @@ onUnmounted(() => {
     transition: width .3s ease, background .3s ease;
 }
 
-.husky-gallery-dots button.active {
+.gilant-gallery-dots button.active {
     width: 21px;
     border-radius: 10px;
-    background: var(--husky-forest);
+    background: var(--page-forest);
 }
 
-.husky-gallery-fade-enter-active,
-.husky-gallery-fade-leave-active {
+.gilant-gallery-fade-enter-active,
+.gilant-gallery-fade-leave-active {
     transition: opacity .25s ease;
 }
 
-.husky-gallery-fade-enter-from,
-.husky-gallery-fade-leave-to {
+.gilant-gallery-fade-enter-from,
+.gilant-gallery-fade-leave-to {
     opacity: 0;
 }
 
-.husky-gallery-empty {
+.gilant-gallery-empty {
     display: grid;
     width: 100%;
     height: 100%;
     min-height: 250px;
     place-items: center;
     border-radius: 14px;
-    color: var(--husky-muted);
+    color: var(--page-muted);
     background: #d9ded1;
     font-size: 13px;
 }
 
 @media (max-width: 640px) {
-    .husky-gallery-footer {
+    .gilant-gallery-footer {
         align-items: flex-start;
         flex-direction: column;
         gap: 12px;
     }
 
-    .husky-gallery-arrow {
+    .gilant-gallery-arrow {
         width: 34px;
         height: 34px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .husky-gallery-slide img,
-    .husky-gallery-arrow,
-    .husky-gallery-dots button {
+    .gilant-gallery-slide img,
+    .gilant-gallery-arrow,
+    .gilant-gallery-dots button {
         transition: none;
     }
 }

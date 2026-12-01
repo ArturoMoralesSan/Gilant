@@ -87,7 +87,7 @@ defineOptions({
     <div class="flex h-full flex-1 flex-col gap-5 overflow-x-hidden p-4 sm:p-6">
         <PageHeader
             title="Contacto"
-            description="Administra la información de contacto de Industrias Husky."
+            description="Administra la información de contacto de Grupo Gilant."
             section="Contenido"
             :icon="ContactRound"
             :action-icon="contact ? Pencil : Plus"
@@ -180,7 +180,7 @@ defineOptions({
             </h3>
 
             <p class="mx-auto mt-2 max-w-md text-sm text-[#718579]">
-                Agrega los datos de contacto para mostrarlos en el sitio web de Industrias Husky.
+                Agrega los datos de contacto para mostrarlos en el sitio web de Grupo Gilant.
             </p>
         </div>
     </div>

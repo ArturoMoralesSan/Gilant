@@ -54,7 +54,7 @@ function submit(): void {
     >
         <PageHeader
             title="Editar pregunta frecuente"
-            description="Actualiza la información de esta pregunta y su respuesta para el sitio web de Industrias Husky."
+            description="Actualiza la información de esta pregunta y su respuesta para el sitio web de Grupo Gilant."
             section="Preguntas frecuentes"
             :icon="CircleHelp"
             :action-icon="ArrowLeft"

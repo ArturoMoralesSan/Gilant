@@ -206,21 +206,21 @@ const featuredGallery = computed(() => {
     <section
         v-if="props.variant === 'grid'"
         :class="[
-            'husky-products',
-            'husky-section',
+            'gilant-products',
+            'gilant-cards-section',
             ...sectionClasses,
-            { 'husky-section-compact': props.compact },
+            { 'gilant-section-compact': props.compact },
         ]"
         :style="sectionStyle"
     >
-        <div class="husky-container">
-            <div class="husky-section-heading">
+        <div class="gilant-cards-container">
+            <div class="gilant-section-heading">
                 <div>
-                    <p class="husky-eyebrow">{{ props.eyebrow }}</p>
+                    <p class="gilant-cards-eyebrow">{{ props.eyebrow }}</p>
 
                     <component
                         :is="`h${props.headingLevel}`"
-                        class="husky-section-title"
+                        class="gilant-section-title"
                     >
                         {{ props.title }}
                     </component>
@@ -228,7 +228,7 @@ const featuredGallery = computed(() => {
 
                 <a
                     v-if="props.linkText"
-                    class="husky-text-link"
+                    class="gilant-text-link"
                     :href="props.linkHref"
                 >
                     {{ props.linkText }}
@@ -239,15 +239,15 @@ const featuredGallery = computed(() => {
             <slot name="intro" />
         </div>
 
-        <div v-if="productItems.length" class="husky-product-grid">
+        <div v-if="productItems.length" class="gilant-product-grid">
             <a
                 v-for="(item, index) in productItems"
                 :key="item.id ?? index"
-                class="husky-product-card"
+                class="gilant-product-card"
                 :href="item.href || '#contacto'"
                 @click="emit('select', item)"
             >
-                <div class="husky-product-image">
+                <div class="gilant-product-image">
                     <img
                         v-if="item.image"
                         :src="item.image"
@@ -257,7 +257,7 @@ const featuredGallery = computed(() => {
 
                     <div
                         v-else
-                        class="husky-product-image-empty"
+                        class="gilant-product-image-empty"
                         role="img"
                         :aria-label="`Imagen no disponible para ${item.title}`"
                     >
@@ -273,17 +273,17 @@ const featuredGallery = computed(() => {
 
                     <div
                         v-if="item.variants?.length"
-                        class="husky-product-variants"
+                        class="gilant-product-variants"
                     >
-                        <span class="husky-variants-label">
+                        <span class="gilant-variants-label">
                             Disponibles en
                         </span>
 
-                        <div class="husky-variants-list">
+                        <div class="gilant-variants-list">
                             <span
                                 v-for="productVariant in item.variants"
                                 :key="productVariant.id"
-                                class="husky-variant-badge"
+                                class="gilant-variant-badge"
                             >
                                 {{ productVariant.name }}
                             </span>
@@ -291,14 +291,14 @@ const featuredGallery = computed(() => {
                     </div>
 
                     <ArrowUpRight
-                        class="husky-card-arrow"
+                        class="gilant-card-arrow"
                         :size="19"
                     />
                 </div>
             </a>
         </div>
 
-        <div v-else class="husky-products-empty">
+        <div v-else class="gilant-products-empty">
             <TreeDeciduous :size="34" stroke-width="1.3" />
             <p>{{ props.emptyText }}</p>
         </div>
@@ -310,42 +310,42 @@ const featuredGallery = computed(() => {
     <section
         v-else-if="props.variant === 'list'"
         :class="[
-            'husky-services',
-            'husky-section',
+            'gilant-services',
+            'gilant-cards-section',
             ...sectionClasses,
         ]"
         :style="sectionStyle"
     >
-        <div class="husky-container husky-services-grid">
-            <div class="husky-service-list">
+        <div class="gilant-cards-container gilant-services-grid">
+            <div class="gilant-service-list">
                 <a
                     v-for="(item, index) in props.items"
                     :key="item.id ?? index"
-                    class="husky-service-item"
+                    class="gilant-service-item"
                     :href="item.href || props.linkHref"
                     :aria-label="`Conocer más sobre ${item.title || item.name}`"
                 >
-                    <span class="husky-service-number">
+                    <span class="gilant-service-number">
                         {{ item.number || String(index + 1).padStart(2, '0') }}
                     </span>
 
-                    <div class="husky-service-content">
+                    <div class="gilant-service-content">
                         <h3>{{ item.title || item.name }}</h3>
                         <p>{{ item.description }}</p>
                     </div>
 
-                    <span class="husky-service-arrow" aria-hidden="true">
+                    <span class="gilant-service-arrow" aria-hidden="true">
                         <ArrowUpRight :size="19" />
                     </span>
                 </a>
 
-                <div v-if="!props.items.length" class="husky-service-empty">
+                <div v-if="!props.items.length" class="gilant-service-empty">
                     <p>{{ props.emptyText }}</p>
                 </div>
 
                 <a
                     v-if="props.linkText"
-                    class="husky-services-more"
+                    class="gilant-services-more"
                     :href="props.linkHref"
                 >
                     <span>
@@ -359,15 +359,15 @@ const featuredGallery = computed(() => {
                 </a>
             </div>
 
-            <div class="husky-services-intro">
-                <span class="husky-services-kicker">
-                    <span class="husky-services-kicker-dot"></span>
+            <div class="gilant-services-intro">
+                <span class="gilant-services-kicker">
+                    <span class="gilant-services-kicker-dot"></span>
                     {{ props.eyebrow }}
                 </span>
 
                 <component
                     :is="`h${props.headingLevel}`"
-                    class="husky-section-title"
+                    class="gilant-section-title"
                 >
                     {{ props.title }}
                 </component>
@@ -517,12 +517,12 @@ const featuredGallery = computed(() => {
    SECCIONES Y CONTENEDORES
 ========================================================= */
 
-.husky-section {
+.gilant-cards-section {
     width: 100%;
     background: var(--section-background, var(--gilant-bg-soft));
 }
 
-.husky-container {
+.gilant-cards-container {
     width: var(--gilant-container-width);
     max-width: var(--gilant-content-max);
     margin-inline: auto;
@@ -548,11 +548,11 @@ const featuredGallery = computed(() => {
     padding-block: clamp(110px, 12vw, 170px);
 }
 
-.husky-section-compact {
+.gilant-section-compact {
     padding-block: clamp(35px, 4vw, 60px);
 }
 
-.husky-section-heading {
+.gilant-section-heading {
     display: flex;
     align-items: end;
     justify-content: space-between;
@@ -560,7 +560,7 @@ const featuredGallery = computed(() => {
     margin-bottom: 38px;
 }
 
-.husky-eyebrow {
+.gilant-cards-eyebrow {
     margin: 0 0 12px;
     color: var(--gilant-olive);
     font-size: 10px;
@@ -569,7 +569,7 @@ const featuredGallery = computed(() => {
     text-transform: uppercase;
 }
 
-.husky-section-title {
+.gilant-section-title {
     margin: 0;
     color: var(--gilant-forest-dark);
     font-family: Georgia, 'Times New Roman', serif;
@@ -578,7 +578,7 @@ const featuredGallery = computed(() => {
     line-height: 1.12;
 }
 
-.husky-text-link {
+.gilant-text-link {
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -590,7 +590,7 @@ const featuredGallery = computed(() => {
     transition: color 0.25s ease;
 }
 
-.husky-text-link:hover {
+.gilant-text-link:hover {
     color: var(--gilant-gold);
 }
 
@@ -598,7 +598,7 @@ const featuredGallery = computed(() => {
    GRID / PRODUCTOS
 ========================================================= */
 
-.husky-product-grid {
+.gilant-product-grid {
     display: grid;
     width: 100%;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -607,7 +607,7 @@ const featuredGallery = computed(() => {
     padding: 0;
 }
 
-.husky-product-card {
+.gilant-product-card {
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -618,7 +618,7 @@ const featuredGallery = computed(() => {
     transition: box-shadow 0.3s ease;
 }
 
-.husky-product-card:hover {
+.gilant-product-card:hover {
     box-shadow: var(--gilant-shadow-hover);
 }
 
@@ -626,7 +626,7 @@ const featuredGallery = computed(() => {
    IMÁGENES DE PRODUCTOS
 ========================================================= */
 
-.husky-product-image {
+.gilant-product-image {
     position: relative;
     overflow: hidden;
     width: 100%;
@@ -635,7 +635,7 @@ const featuredGallery = computed(() => {
     background: #e8e8df;
 }
 
-.husky-product-image img {
+.gilant-product-image img {
     display: block;
     width: 100%;
     height: 100%;
@@ -643,11 +643,11 @@ const featuredGallery = computed(() => {
     transition: transform 0.6s ease;
 }
 
-.husky-product-card:hover .husky-product-image img {
+.gilant-product-card:hover .gilant-product-image img {
     transform: scale(1.04);
 }
 
-.husky-product-image > span {
+.gilant-product-image > span {
     position: absolute;
     top: 17px;
     left: 18px;
@@ -657,7 +657,7 @@ const featuredGallery = computed(() => {
     text-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
 }
 
-.husky-product-image-empty {
+.gilant-product-image-empty {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -686,7 +686,7 @@ const featuredGallery = computed(() => {
     transition: background 0.3s ease;
 }
 
-.husky-product-card:hover .gilant-product-info {
+.gilant-product-card:hover .gilant-product-info {
     background: var(--gilant-forest-dark);
 }
 
@@ -709,7 +709,7 @@ const featuredGallery = computed(() => {
     -webkit-line-clamp: 3;
 }
 
-.gilant-product-info .husky-card-arrow {
+.gilant-product-info .gilant-card-arrow {
     position: absolute;
     top: 25px;
     right: 22px;
@@ -717,16 +717,16 @@ const featuredGallery = computed(() => {
     transition: transform 0.25s ease;
 }
 
-.husky-product-card:hover .gilant-product-info .husky-card-arrow {
+.gilant-product-card:hover .gilant-product-info .gilant-card-arrow {
     transform: translate(3px, -3px);
 }
 
-.husky-product-variants {
+.gilant-product-variants {
     margin-top: auto;
     padding-top: 14px;
 }
 
-.husky-variants-label {
+.gilant-variants-label {
     display: block;
     margin-bottom: 9px;
     color: var(--gilant-gold);
@@ -735,7 +735,7 @@ const featuredGallery = computed(() => {
     text-transform: uppercase;
 }
 
-.husky-variants-list {
+.gilant-variants-list {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
@@ -743,7 +743,7 @@ const featuredGallery = computed(() => {
     overflow: hidden;
 }
 
-.husky-variant-badge {
+.gilant-variant-badge {
     padding: 5px 9px;
     border: 1px solid rgba(196, 154, 90, 0.45);
     color: var(--gilant-cream);
@@ -755,7 +755,7 @@ const featuredGallery = computed(() => {
    ESTADO VACÍO
 ========================================================= */
 
-.husky-products-empty {
+.gilant-products-empty {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -766,7 +766,7 @@ const featuredGallery = computed(() => {
     background: var(--gilant-bg-soft);
 }
 
-.husky-products-empty p {
+.gilant-products-empty p {
     margin: 0;
     font-size: 13px;
 }
@@ -775,19 +775,19 @@ const featuredGallery = computed(() => {
    SERVICIOS
 ========================================================= */
 
-.husky-services {
+.gilant-services {
     width: 100%;
     padding-block: var(--gilant-section-padding);
     background: var(--gilant-forest);
 }
 
-.husky-services .husky-container {
+.gilant-services .gilant-cards-container {
     width: var(--gilant-container-width);
     max-width: var(--gilant-content-max);
     margin-inline: auto;
 }
 
-.husky-services-grid {
+.gilant-services-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
     grid-template-areas: "list intro";
@@ -796,16 +796,16 @@ const featuredGallery = computed(() => {
     width: 100%;
 }
 
-.husky-services-intro {
+.gilant-services-intro {
     grid-area: intro;
     margin: 0;
 }
 
-.husky-services .husky-section-title {
+.gilant-services .gilant-section-title {
     color: var(--gilant-cream);
 }
 
-.husky-services-kicker {
+.gilant-services-kicker {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -817,7 +817,7 @@ const featuredGallery = computed(() => {
     text-transform: uppercase;
 }
 
-.husky-services-kicker-dot {
+.gilant-services-kicker-dot {
     width: 7px;
     height: 7px;
     flex: 0 0 7px;
@@ -825,19 +825,19 @@ const featuredGallery = computed(() => {
     background: var(--gilant-gold);
 }
 
-.husky-services-intro :deep(p) {
+.gilant-services-intro :deep(p) {
     color: rgba(247, 244, 236, 0.72);
     font-size: 13px;
     line-height: 1.8;
 }
 
-.husky-service-list {
+.gilant-service-list {
     grid-area: list;
     width: 100%;
     border-top: 1px solid rgba(247, 244, 236, 0.2);
 }
 
-.husky-service-item {
+.gilant-service-item {
     display: grid;
     grid-template-columns: 34px minmax(0, 1fr) 34px;
     align-items: center;
@@ -851,18 +851,18 @@ const featuredGallery = computed(() => {
         padding 0.25s ease;
 }
 
-.husky-service-item:hover {
+.gilant-service-item:hover {
     padding-inline: 12px;
     background: rgba(255, 255, 255, 0.045);
 }
 
-.husky-service-number {
+.gilant-service-number {
     color: var(--gilant-gold);
     font-size: 11px;
     letter-spacing: 0.08em;
 }
 
-.husky-service-content h3 {
+.gilant-service-content h3 {
     margin: 0 0 6px;
     color: var(--gilant-cream);
     font-family: Georgia, 'Times New Roman', serif;
@@ -870,14 +870,14 @@ const featuredGallery = computed(() => {
     font-weight: 400;
 }
 
-.husky-service-content p {
+.gilant-service-content p {
     margin: 0;
     color: rgba(247, 244, 236, 0.65);
     font-size: 12px;
     line-height: 1.65;
 }
 
-.husky-service-arrow {
+.gilant-service-arrow {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -889,19 +889,19 @@ const featuredGallery = computed(() => {
     transition: all 0.25s ease;
 }
 
-.husky-service-item:hover .husky-service-arrow {
+.gilant-service-item:hover .gilant-service-arrow {
     color: var(--gilant-forest);
     background: var(--gilant-gold);
     border-color: var(--gilant-gold);
 }
 
-.husky-service-empty {
+.gilant-service-empty {
     padding: 25px 0;
     color: rgba(247, 244, 236, 0.7);
     font-size: 13px;
 }
 
-.husky-services-more {
+.gilant-services-more {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -912,7 +912,7 @@ const featuredGallery = computed(() => {
     text-decoration: none;
 }
 
-.husky-services-more strong {
+.gilant-services-more strong {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -1132,15 +1132,15 @@ const featuredGallery = computed(() => {
 ========================================================= */
 
 @media (max-width: 1024px) {
-    .husky-product-grid {
+    .gilant-product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .husky-services {
+    .gilant-services {
         padding-block: 60px;
     }
 
-    .husky-services-grid {
+    .gilant-services-grid {
         gap: 40px;
     }
 
@@ -1166,7 +1166,7 @@ const featuredGallery = computed(() => {
 ========================================================= */
 
 @media (max-width: 768px) {
-    .husky-section-heading {
+    .gilant-section-heading {
         align-items: flex-start;
         flex-direction: column;
         gap: 18px;
@@ -1182,11 +1182,11 @@ const featuredGallery = computed(() => {
         font-size: 19px;
     }
 
-    .husky-services {
+    .gilant-services {
         padding-block: 48px;
     }
 
-    .husky-services-grid {
+    .gilant-services-grid {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
             "list"
@@ -1194,7 +1194,7 @@ const featuredGallery = computed(() => {
         gap: 32px;
     }
 
-    .husky-services-intro {
+    .gilant-services-intro {
         position: static;
     }
 
@@ -1237,7 +1237,7 @@ const featuredGallery = computed(() => {
 ========================================================= */
 
 @media (max-width: 480px) {
-    .husky-product-grid {
+    .gilant-product-grid {
         grid-template-columns: 1fr;
     }
 
@@ -1246,21 +1246,21 @@ const featuredGallery = computed(() => {
         min-height: 210px;
     }
 
-    .husky-services {
+    .gilant-services {
         padding-block: 40px;
     }
 
-    .husky-service-item {
+    .gilant-service-item {
         grid-template-columns: 28px minmax(0, 1fr) 32px;
         gap: 12px;
         padding: 19px 0;
     }
 
-    .husky-service-content h3 {
+    .gilant-service-content h3 {
         font-size: 18px;
     }
 
-    .husky-services-more {
+    .gilant-services-more {
         align-items: flex-start;
         flex-direction: column;
     }

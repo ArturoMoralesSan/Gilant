@@ -97,7 +97,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <Head :title="`Editar ${client.name} | Industrias Husky`" />
+    <Head :title="`Editar ${client.name} | Grupo Gilant`" />
 
     <div
         class="flex h-full flex-1 flex-col gap-5 overflow-x-hidden bg-[#F2F7F4] p-4 sm:p-5"

@@ -176,7 +176,7 @@ onUnmounted(() => {
     >
         <PageHeader
             title="Nuevo producto"
-            description="Registra un producto del catálogo de Industrias Husky."
+            description="Registra un producto del catálogo de Grupo Gilant."
             section="Productos"
             :icon="Package"
             :action-icon="ArrowLeft"

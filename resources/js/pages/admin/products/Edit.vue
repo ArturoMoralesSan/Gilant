@@ -326,7 +326,7 @@ function submit(): void {
     >
         <PageHeader
             title="Editar producto"
-            description="Actualiza la información del producto de Industrias Husky."
+            description="Actualiza la información del producto de Grupo Gilant."
             section="Productos"
             :icon="Package"
             :action-icon="ArrowLeft"

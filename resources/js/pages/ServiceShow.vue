@@ -1,7 +1,6 @@
 
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-import { Head } from '@inertiajs/vue3'
 import {
     ArrowUpRight,
     ChevronLeft,
@@ -13,6 +12,9 @@ import {
 
 import GilantHeader from '@/components/GilantHeader.vue'
 import GilantFooter from '@/components/GilantFooter.vue'
+
+import SeoHead from '@/components/SeoHead.vue'
+import type { SeoData } from '@/components/SeoHead.vue'
 
 import '../../css/gilant-landing.css'
 
@@ -37,44 +39,9 @@ interface Service {
 }
 
 const props = defineProps<{
+    seo: SeoData
     service: Service
 }>()
-
-// -----------------------------------------------------------------------------
-// SEO
-// -----------------------------------------------------------------------------
-
-const siteUrl = (
-    import.meta.env.VITE_APP_URL || 'https://grupogilant.com'
-).replace(/\/$/, '')
-
-function absoluteUrl(url: string | null | undefined): string | undefined {
-    if (!url) return undefined
-
-    try {
-        return new URL(url, `${siteUrl}/`).toString()
-    } catch {
-        return undefined
-    }
-}
-
-const canonicalUrl = computed(
-    () => `${siteUrl}/servicios/${encodeURIComponent(props.service.slug)}`
-)
-
-const seoTitle = computed(
-    () => `${props.service.name} | Grupo Gilant`
-)
-
-const seoDescription = computed(() => {
-    const description =
-        props.service.description?.replace(/\s+/g, ' ').trim() ||
-        `Conoce el servicio de ${props.service.name} de Grupo Gilant y descubre nuestras soluciones en construcción con madera.`
-
-    return description.length > 160
-        ? `${description.slice(0, 157).trimEnd()}...`
-        : description
-})
 
 // -----------------------------------------------------------------------------
 // GALERÍA
@@ -110,17 +77,6 @@ const displayImage = computed(
     () => currentImage.value?.url || props.service.main_image || null
 )
 
-const socialImage = computed(
-    () =>
-        absoluteUrl(currentImage.value?.url) ||
-        absoluteUrl(props.service.main_image) ||
-        `${siteUrl}/images/og-default.jpg`
-)
-
-const socialImageAlt = computed(
-    () => currentImage.value?.alt || props.service.name
-)
-
 function selectImage(image: GalleryImage) {
     selectedImage.value = image.id
 }
@@ -148,35 +104,6 @@ function changeImage(direction: number) {
 
     selectedImage.value = gallery.value[nextIndex].id
 }
-
-// -----------------------------------------------------------------------------
-// DATOS ESTRUCTURADOS
-// -----------------------------------------------------------------------------
-
-const serviceSchema = computed(() => ({
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    '@id': `${canonicalUrl.value}#service`,
-    name: props.service.name,
-    description: seoDescription.value,
-    ...(socialImage.value ? { image: socialImage.value } : {}),
-    url: canonicalUrl.value,
-
-    provider: {
-        '@type': 'Organization',
-        name: 'Grupo Gilant',
-        url: `${siteUrl}/`,
-    },
-
-    areaServed: {
-        '@type': 'Country',
-        name: 'México',
-    },
-}))
-
-const serviceSchemaJson = computed(
-    () => JSON.stringify(serviceSchema.value)
-)
 
 // -----------------------------------------------------------------------------
 // SWIPE TÁCTIL
@@ -395,133 +322,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <Head>
-        <title>{{ seoTitle }}</title>
-
-        <meta
-            head-key="description"
-            name="description"
-            :content="seoDescription"
-        />
-
-        <meta
-            head-key="robots"
-            name="robots"
-            content="index, follow"
-        />
-
-        <link
-            head-key="canonical"
-            rel="canonical"
-            :href="canonicalUrl"
-        />
-
-        <meta
-            head-key="theme-color"
-            name="theme-color"
-            content="#f5f3ec"
-        />
-
-        <meta
-            head-key="author"
-            name="author"
-            content="Grupo Gilant"
-        />
-
-        <meta
-            head-key="language"
-            name="language"
-            content="es-MX"
-        />
-
-        <!-- OPEN GRAPH -->
-        <meta
-            head-key="og:type"
-            property="og:type"
-            content="website"
-        />
-
-        <meta
-            head-key="og:site_name"
-            property="og:site_name"
-            content="Grupo Gilant"
-        />
-
-        <meta
-            head-key="og:title"
-            property="og:title"
-            :content="seoTitle"
-        />
-
-        <meta
-            head-key="og:description"
-            property="og:description"
-            :content="seoDescription"
-        />
-
-        <meta
-            head-key="og:url"
-            property="og:url"
-            :content="canonicalUrl"
-        />
-
-        <meta
-            head-key="og:image"
-            property="og:image"
-            :content="socialImage"
-        />
-
-        <meta
-            head-key="og:image:alt"
-            property="og:image:alt"
-            :content="socialImageAlt"
-        />
-
-        <meta
-            head-key="og:locale"
-            property="og:locale"
-            content="es_MX"
-        />
-
-        <!-- TWITTER -->
-        <meta
-            head-key="twitter:card"
-            name="twitter:card"
-            content="summary_large_image"
-        />
-
-        <meta
-            head-key="twitter:title"
-            name="twitter:title"
-            :content="seoTitle"
-        />
-
-        <meta
-            head-key="twitter:description"
-            name="twitter:description"
-            :content="seoDescription"
-        />
-
-        <meta
-            head-key="twitter:image"
-            name="twitter:image"
-            :content="socialImage"
-        />
-
-        <meta
-            head-key="twitter:image:alt"
-            name="twitter:image:alt"
-            :content="socialImageAlt"
-        />
-
-        <!-- DATOS ESTRUCTURADOS -->
-        <component
-            :is="'script'"
-            type="application/ld+json"
-            head-key="service-schema"
-            v-html="serviceSchemaJson"
-        />
-    </Head>
+    <SeoHead :seo="seo" />
 
     <div class="gilant-site service-detail">
         <GilantHeader />

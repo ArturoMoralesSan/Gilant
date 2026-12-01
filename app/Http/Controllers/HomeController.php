@@ -10,6 +10,7 @@ use App\Models\Product;
 use App\Models\Project;
 use App\Models\Service;
 use App\Models\Faq;
+use App\Support\Seo;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -252,7 +253,16 @@ public function index(): Response
     |--------------------------------------------------------------------------
     */
 
+    $seoDescription = 'Más de 10 años construyendo en madera estructural: muelles, decks, pérgolas, puentes y cabañas para hoteles y desarrollos turísticos en todo México.';
+
     return Inertia::render('Welcome', [
+        'seo' => Seo::make([
+            'title' => 'Construcción en madera estructural y obra exterior | Grupo Gilant',
+            'description' => $seoDescription,
+            'path' => '/',
+            'image_alt' => 'Grupo Gilant, construcción en madera estructural',
+            'schema' => Seo::localBusiness($seoDescription, $contact),
+        ]),
         'banner' => $banner,
         'products' => $products,
         'services' => $services,
@@ -332,7 +342,27 @@ public function index(): Response
         |--------------------------------------------------------------------------
         */
 
+        $seoTitle = 'Nosotros | Especialistas en construcción con madera | Grupo Gilant';
+        $seoDescription = 'Grupo Gilant del Noroeste: más de 10 años en construcción con madera estructural y obra exterior, de la planeación y el diseño a la instalación.';
+
         return Inertia::render('About', [
+            'seo' => Seo::make([
+                'title' => $seoTitle,
+                'description' => $seoDescription,
+                'path' => '/nosotros',
+                'image' => $banner?->image_url,
+                'image_alt' => $banner?->alt_text ?: 'Historia de Grupo Gilant',
+                'schema' => [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'AboutPage',
+                    'name' => $seoTitle,
+                    'description' => $seoDescription,
+                    'url' => Seo::url('/nosotros'),
+                    'inLanguage' => 'es-MX',
+                    'isPartOf' => Seo::website(),
+                    'about' => Seo::organization(),
+                ],
+            ]),
             'banner' => $banner,
             'about' => $about,
         ]);
@@ -425,7 +455,23 @@ public function index(): Response
         |--------------------------------------------------------------------------
         */
 
+        $seoTitle = 'Productos de madera para construcción | Grupo Gilant';
+        $seoDescription = 'Catálogo de productos de madera de Grupo Gilant para estructuras, decks, muelles y obra exterior, con maderas de alta calidad y envío a todo México.';
+
         return Inertia::render('Products', [
+            'seo' => Seo::make([
+                'title' => $seoTitle,
+                'description' => $seoDescription,
+                'path' => '/productos',
+                'image' => $banner?->image_url,
+                'image_alt' => $banner?->alt_text ?: 'Productos de madera de Grupo Gilant',
+                'schema' => Seo::collection($seoTitle, $seoDescription, '/productos', 'Product', $products->map(fn ($p) => [
+                    'name' => $p['title'],
+                    'description' => $p['description'],
+                    'image' => $p['image'],
+                    'url' => '/productos/'.$p['slug'],
+                ])),
+            ]),
             'banner' => $banner,
             'products' => $products,
         ]);
@@ -521,7 +567,23 @@ public function index(): Response
         |--------------------------------------------------------------------------
         */
 
+        $seoTitle = 'Muelles, decks, pérgolas y estructuras de madera | Grupo Gilant';
+        $seoDescription = 'Diseñamos y construimos muelles y marinas, decks, pérgolas, muros de contención, puentes, cabañas y estructuras de madera mass timber en todo México.';
+
         return Inertia::render('Services', [
+            'seo' => Seo::make([
+                'title' => $seoTitle,
+                'description' => $seoDescription,
+                'path' => '/servicios',
+                'image' => $banner?->image_url,
+                'image_alt' => $banner?->alt_text ?: 'Servicios de Grupo Gilant',
+                'schema' => Seo::collection($seoTitle, $seoDescription, '/servicios', 'Service', $projects->concat($maquila)->map(fn ($s) => [
+                    'name' => $s['title'],
+                    'description' => $s['description'],
+                    'image' => $s['image'],
+                    'url' => '/servicios/'.$s['slug'],
+                ])),
+            ]),
             'banner' => $banner,
             'projects' => $projects,
             'maquila' => $maquila,
@@ -601,7 +663,23 @@ public function index(): Response
         |--------------------------------------------------------------------------
         */
 
+        $seoTitle = 'Proyectos de construcción en madera | Grupo Gilant';
+        $seoDescription = 'Proyectos de Grupo Gilant: muelles, marinas, decks, puentes y estructuras de madera para desarrollos residenciales, turísticos y comerciales en México.';
+
         return Inertia::render('Projects', [
+            'seo' => Seo::make([
+                'title' => $seoTitle,
+                'description' => $seoDescription,
+                'path' => '/proyectos',
+                'image' => $banner?->image_url,
+                'image_alt' => $banner?->alt_text ?: 'Proyectos de Grupo Gilant',
+                'schema' => Seo::collection($seoTitle, $seoDescription, '/proyectos', 'CreativeWork', $projects->map(fn ($p) => [
+                    'name' => $p['title'],
+                    'description' => $p['description'],
+                    'image' => $p['image'],
+                    'url' => '/proyectos/'.$p['slug'],
+                ])),
+            ]),
             'banner' => $banner,
             'projects' => $projects,
         ]);
@@ -651,7 +729,29 @@ public function index(): Response
             ];
         })->values();
 
+        $mainImage = $primaryImage['url'] ?? $gallery->first()['url'] ?? null;
+        $seoDescription = Seo::excerpt($product->short_description ?: $product->description)
+            ?: "Conoce las características y especificaciones de {$product->name} en Grupo Gilant.";
+
         return Inertia::render('ProductShow', [
+            'seo' => Seo::make([
+                'title' => "{$product->name} | Grupo Gilant",
+                'description' => $seoDescription,
+                'path' => '/productos/'.$product->slug,
+                'type' => 'product',
+                'image' => $mainImage,
+                'image_alt' => $primaryImage['alt'] ?? $product->name,
+                'schema' => array_filter([
+                    '@context' => 'https://schema.org',
+                    '@type' => 'Product',
+                    'name' => $product->name,
+                    'description' => $seoDescription,
+                    'image' => $gallery->pluck('url')->all() ?: null,
+                    'material' => $product->material,
+                    'url' => Seo::url('/productos/'.$product->slug),
+                    'brand' => ['@type' => 'Brand', 'name' => Seo::SITE_NAME],
+                ]),
+            ]),
             'product' => [
                 'id' => $product->id,
                 'name' => $product->name,
@@ -716,7 +816,29 @@ public function index(): Response
         |--------------------------------------------------------------------------
         */
 
+        $mainImage = $primaryImage['url'] ?? $gallery->first()['url'] ?? null;
+        $seoDescription = Seo::excerpt($service->description)
+            ?: "Conoce el servicio de {$service->name} de Grupo Gilant y descubre nuestras soluciones en construcción con madera.";
+
         return Inertia::render('ServiceShow', [
+            'seo' => Seo::make([
+                'title' => "{$service->name} | Grupo Gilant",
+                'description' => $seoDescription,
+                'path' => '/servicios/'.$service->slug,
+                'image' => $mainImage,
+                'image_alt' => $primaryImage['alt'] ?? $service->name,
+                'schema' => array_filter([
+                    '@context' => 'https://schema.org',
+                    '@type' => 'Service',
+                    '@id' => Seo::url('/servicios/'.$service->slug).'#service',
+                    'name' => $service->name,
+                    'description' => $seoDescription,
+                    'image' => $gallery->pluck('url')->all() ?: null,
+                    'url' => Seo::url('/servicios/'.$service->slug),
+                    'provider' => Seo::organization(),
+                    'areaServed' => ['@type' => 'Country', 'name' => 'México'],
+                ]),
+            ]),
             'service' => [
                 'id' => $service->id,
                 'name' => $service->name,
@@ -775,7 +897,28 @@ public function index(): Response
         |--------------------------------------------------------------------------
         */
 
+        $mainImage = $primaryImage['url'] ?? $gallery->first()['url'] ?? null;
+        $seoDescription = Seo::excerpt($project->description)
+            ?: "Conoce {$project->name}, un proyecto de construcción con madera estructural y obra exterior de Grupo Gilant.";
+
         return Inertia::render('ProjectShow', [
+            'seo' => Seo::make([
+                'title' => "{$project->name} | Grupo Gilant",
+                'description' => $seoDescription,
+                'path' => '/proyectos/'.$project->slug,
+                'image' => $mainImage,
+                'image_alt' => $primaryImage['alt'] ?? $project->name,
+                'schema' => array_filter([
+                    '@context' => 'https://schema.org',
+                    '@type' => 'CreativeWork',
+                    '@id' => Seo::url('/proyectos/'.$project->slug).'#project',
+                    'name' => $project->name,
+                    'description' => $seoDescription,
+                    'image' => $gallery->pluck('url')->all() ?: null,
+                    'url' => Seo::url('/proyectos/'.$project->slug),
+                    'creator' => Seo::organization(),
+                ]),
+            ]),
             'project' => [
                 'id' => $project->id,
                 'name' => $project->name,
@@ -800,7 +943,30 @@ public function index(): Response
                 'sort_order',
             ]);
 
+        $seoTitle = 'Preguntas frecuentes | Grupo Gilant';
+        $seoDescription = 'Respuestas sobre construcción en madera, muelles, decks, pérgolas, tipos de madera, mantenimiento, tiempos de obra y cotizaciones con Grupo Gilant.';
+
         return Inertia::render('Faqs', [
+            'seo' => Seo::make([
+                'title' => $seoTitle,
+                'description' => $seoDescription,
+                'path' => '/preguntas-frecuentes',
+                'image_alt' => 'Preguntas frecuentes de Grupo Gilant',
+                'schema' => [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'FAQPage',
+                    'name' => $seoTitle,
+                    'description' => $seoDescription,
+                    'url' => Seo::url('/preguntas-frecuentes'),
+                    'inLanguage' => 'es-MX',
+                    'isPartOf' => Seo::website(),
+                    'mainEntity' => $faqs->map(fn ($faq) => [
+                        '@type' => 'Question',
+                        'name' => $faq->question,
+                        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq->answer],
+                    ])->values()->all(),
+                ],
+            ]),
             'faqs' => $faqs,
         ]);
     }

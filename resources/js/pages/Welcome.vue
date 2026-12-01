@@ -1,6 +1,6 @@
 
 <script setup lang="ts">
-import { Head, useForm } from '@inertiajs/vue3'
+import { useForm } from '@inertiajs/vue3'
 import {
     ArrowRight,
     ArrowUpRight,
@@ -20,6 +20,9 @@ import GilantFooter from '@/components/GilantFooter.vue'
 import GilantHeader from '@/components/GilantHeader.vue'
 import GilantHero from '@/components/GilantHero.vue'
 import ItemCards from '@/components/ItemCards.vue'
+
+import SeoHead from '@/components/SeoHead.vue'
+import type { SeoData } from '@/components/SeoHead.vue'
 
 import '../../css/gilant-landing.css'
 
@@ -120,6 +123,7 @@ interface About {
 }
 
 const props = defineProps<{
+    seo: SeoData
     banner: Banner | null
     products: Product[]
     services: Service[]
@@ -129,38 +133,6 @@ const props = defineProps<{
     about: About | null
     quoteOptions: QuoteOptions
 }>()
-
-// -----------------------------------------------------------------------------
-// SEO
-// -----------------------------------------------------------------------------
-
-const seoTitle = 'Grupo Gilant | Ingeniería y soluciones en madera'
-
-const seoDescription =
-    'En Grupo Gilant desarrollamos soluciones arquitectónicas y constructivas en madera para proyectos residenciales, turísticos y comerciales. Diseñamos y ejecutamos estructuras, decks, muelles, pérgolas, puentes y espacios de alto valor.'
-
-const canonicalUrl = 'https://gilant.com.mx/'
-
-const ogImage = 'https://gilant.com.mx/og-default.jpg'
-
-const organizationSchema = computed(() => ({
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'Grupo Gilant',
-    url: canonicalUrl,
-    logo: ogImage,
-    description: seoDescription,
-    email: props.contact?.email || undefined,
-    telephone: props.contact?.phone_primary || undefined,
-    sameAs: [
-        props.contact?.facebook_url,
-        props.contact?.instagram_url,
-    ].filter((url): url is string => Boolean(url)),
-}))
-
-const organizationSchemaJson = computed(() =>
-    JSON.stringify(organizationSchema.value),
-)
 
 // -----------------------------------------------------------------------------
 // COTIZACIONES
@@ -481,121 +453,7 @@ function phoneUrl(phone: string) {
 </script>
 
 <template>
-    <Head>
-        <title>{{ seoTitle }}</title>
-
-        <meta
-            head-key="description"
-            name="description"
-            :content="seoDescription"
-        />
-
-        <link
-            head-key="canonical"
-            rel="canonical"
-            :href="canonicalUrl"
-        />
-
-        <meta
-            head-key="theme-color"
-            name="theme-color"
-            content="#f8f8f2"
-        />
-
-        <meta
-            head-key="author"
-            name="author"
-            content="Grupo Gilant"
-        />
-
-        <meta
-            head-key="language"
-            name="language"
-            content="es-MX"
-        />
-
-        <!-- OPEN GRAPH -->
-        <meta
-            head-key="og:type"
-            property="og:type"
-            content="website"
-        />
-
-        <meta
-            head-key="og:site_name"
-            property="og:site_name"
-            content="Grupo Gilant"
-        />
-
-        <meta
-            head-key="og:title"
-            property="og:title"
-            :content="seoTitle"
-        />
-
-        <meta
-            head-key="og:description"
-            property="og:description"
-            :content="seoDescription"
-        />
-
-        <meta
-            head-key="og:url"
-            property="og:url"
-            :content="canonicalUrl"
-        />
-
-        <meta
-            head-key="og:image"
-            property="og:image"
-            :content="ogImage"
-        />
-
-        <meta
-            head-key="og:image:alt"
-            property="og:image:alt"
-            content="Grupo Gilant, arquitectura y construcción en madera"
-        />
-
-        <meta
-            head-key="og:locale"
-            property="og:locale"
-            content="es_MX"
-        />
-
-        <!-- TWITTER -->
-        <meta
-            head-key="twitter:card"
-            name="twitter:card"
-            content="summary_large_image"
-        />
-
-        <meta
-            head-key="twitter:title"
-            name="twitter:title"
-            :content="seoTitle"
-        />
-
-        <meta
-            head-key="twitter:description"
-            name="twitter:description"
-            :content="seoDescription"
-        />
-
-        <meta
-            head-key="twitter:image"
-            name="twitter:image"
-            :content="ogImage"
-        />
-
-        <!-- DATOS ESTRUCTURADOS -->
-        <component
-            :is="'script'"
-            type="application/ld+json"
-            head-key="organization-schema"
-            v-html="organizationSchemaJson"
-        />
-    </Head>
+    <SeoHead :seo="seo" />
 
     <div class="gilant-site">
         <GilantHeader />

@@ -1,7 +1,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-import { Head, Link } from '@inertiajs/vue3'
+import { Link } from '@inertiajs/vue3'
 import {
     ArrowUpRight,
     ChevronLeft,
@@ -13,6 +13,9 @@ import {
 
 import GilantHeader from '@/components/GilantHeader.vue'
 import GilantFooter from '@/components/GilantFooter.vue'
+
+import SeoHead from '@/components/SeoHead.vue'
+import type { SeoData } from '@/components/SeoHead.vue'
 
 import '../../css/gilant-landing.css'
 
@@ -38,47 +41,9 @@ interface Project {
 }
 
 const props = defineProps<{
+    seo: SeoData
     project: Project
 }>()
-
-// -----------------------------------------------------------------------------
-// SEO
-// -----------------------------------------------------------------------------
-
-const siteUrl = (
-    import.meta.env.VITE_APP_URL || 'https://grupogilant.com'
-).replace(/\/$/, '')
-
-function absoluteUrl(url: string | null | undefined): string | undefined {
-    if (!url) return undefined
-
-    try {
-        return new URL(url, `${siteUrl}/`).toString()
-    } catch {
-        return undefined
-    }
-}
-
-const canonicalUrl = computed(
-    () => `${siteUrl}/proyectos/${encodeURIComponent(props.project.slug)}`
-)
-
-const seoTitle = computed(
-    () => `${props.project.name} | Grupo Gilant`
-)
-
-const seoDescription = computed(() => {
-    const description =
-        props.project.short_description ||
-        props.project.description ||
-        `Conoce ${props.project.name}, un proyecto de construcción con madera estructural y obra exterior de Grupo Gilant.`
-
-    const cleanDescription = description.replace(/\s+/g, ' ').trim()
-
-    return cleanDescription.length > 160
-        ? `${cleanDescription.slice(0, 157).trimEnd()}...`
-        : cleanDescription
-})
 
 // -----------------------------------------------------------------------------
 // GALERÍA
@@ -110,31 +75,6 @@ const hasMultipleImages = computed(() => galleryCount.value > 1)
 
 const projectImage = computed(
     () => currentImage.value?.url || props.project.main_image || ''
-)
-
-const absoluteProjectImage = computed(
-    () =>
-        absoluteUrl(projectImage.value) ||
-        `${siteUrl}/images/og-default.jpg`
-)
-
-const projectSchema = computed(() => ({
-    '@context': 'https://schema.org',
-    '@type': 'CreativeWork',
-    '@id': `${canonicalUrl.value}#project`,
-    name: props.project.name,
-    description: seoDescription.value,
-    image: absoluteProjectImage.value,
-    url: canonicalUrl.value,
-    creator: {
-        '@type': 'Organization',
-        name: 'Grupo Gilant',
-        url: `${siteUrl}/`,
-    },
-}))
-
-const projectSchemaJson = computed(
-    () => JSON.stringify(projectSchema.value)
 )
 
 function selectImage(image: GalleryImage) {
@@ -374,121 +314,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <Head>
-        <title>{{ seoTitle }}</title>
-
-        <meta
-            head-key="description"
-            name="description"
-            :content="seoDescription"
-        />
-
-        <meta
-            head-key="robots"
-            name="robots"
-            content="index, follow"
-        />
-
-        <link
-            head-key="canonical"
-            rel="canonical"
-            :href="canonicalUrl"
-        />
-
-        <meta
-            head-key="theme-color"
-            name="theme-color"
-            content="#f5f3ec"
-        />
-
-        <meta
-            head-key="author"
-            name="author"
-            content="Grupo Gilant"
-        />
-
-        <meta
-            head-key="language"
-            name="language"
-            content="es-MX"
-        />
-
-        <!-- OPEN GRAPH -->
-        <meta
-            head-key="og:type"
-            property="og:type"
-            content="article"
-        />
-
-        <meta
-            head-key="og:site_name"
-            property="og:site_name"
-            content="Grupo Gilant"
-        />
-
-        <meta
-            head-key="og:title"
-            property="og:title"
-            :content="seoTitle"
-        />
-
-        <meta
-            head-key="og:description"
-            property="og:description"
-            :content="seoDescription"
-        />
-
-        <meta
-            head-key="og:url"
-            property="og:url"
-            :content="canonicalUrl"
-        />
-
-        <meta
-            head-key="og:image"
-            property="og:image"
-            :content="absoluteProjectImage"
-        />
-
-        <meta
-            head-key="og:locale"
-            property="og:locale"
-            content="es_MX"
-        />
-
-        <!-- TWITTER -->
-        <meta
-            head-key="twitter:card"
-            name="twitter:card"
-            content="summary_large_image"
-        />
-
-        <meta
-            head-key="twitter:title"
-            name="twitter:title"
-            :content="seoTitle"
-        />
-
-        <meta
-            head-key="twitter:description"
-            name="twitter:description"
-            :content="seoDescription"
-        />
-
-        <meta
-            head-key="twitter:image"
-            name="twitter:image"
-            :content="absoluteProjectImage"
-        />
-
-        <!-- DATOS ESTRUCTURADOS -->
-        <component
-            :is="'script'"
-            type="application/ld+json"
-            head-key="project-schema"
-            v-html="projectSchemaJson"
-        />
-    </Head>
+    <SeoHead :seo="seo" />
 
     <div class="gilant-site project-detail">
         <GilantHeader />

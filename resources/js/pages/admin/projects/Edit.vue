@@ -249,7 +249,7 @@ function submit(): void {
     >
         <PageHeader
             title="Editar proyecto"
-            description="Actualiza la información del proyecto de Industrias Husky."
+            description="Actualiza la información del proyecto de Grupo Gilant."
             section="Proyectos"
             :icon="FolderKanban"
             :action-icon="ArrowLeft"

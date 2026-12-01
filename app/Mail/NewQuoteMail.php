@@ -21,7 +21,7 @@ class NewQuoteMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Nueva cotización recibida | Industrias Husky',
+            subject: 'Nueva cotización recibida | Grupo Gilant',
         );
     }
 
@@ -32,7 +32,7 @@ class NewQuoteMail extends Mailable
             with: [
                 'quote' => $this->quote,
                 'quoteUrl' => $this->quoteUrl,
-                'logoUrl' => url('/images/husky_blanco.webp'),
+                'logoUrl' => url('/logo-gilant.png'),
             ],
         );
     }

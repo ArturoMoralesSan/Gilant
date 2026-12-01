@@ -174,7 +174,7 @@ onUnmounted(() => {
                                 type="text"
                                 maxlength="255"
                                 required
-                                placeholder="Ej. Bienvenido a Husky"
+                                placeholder="Ej. Bienvenido a Gilant"
                                 :class="[
                                     'form-input pl-11',
                                     form.errors.title && 'form-input-error',

@@ -64,7 +64,7 @@ Route::middleware(['auth', 'verified'])
         | Dashboard
         |--------------------------------------------------------------------------
         |
-        | Página de bienvenida de Industrias Husky.
+        | Página de bienvenida de Grupo Gilant.
         |
         */
 

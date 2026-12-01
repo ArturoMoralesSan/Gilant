@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3'
 import { computed } from 'vue'
 import {
     ArrowRight,
@@ -26,6 +25,9 @@ import GilantFooter from '@/components/GilantFooter.vue'
 import GilantHeader from '@/components/GilantHeader.vue'
 import GilantHero from '@/components/GilantHero.vue'
 import ItemCards from '@/components/ItemCards.vue'
+
+import SeoHead from '@/components/SeoHead.vue'
+import type { SeoData } from '@/components/SeoHead.vue'
 
 import '../../css/gilant-landing.css'
 
@@ -73,48 +75,10 @@ interface About {
 }
 
 const props = defineProps<{
+    seo: SeoData
     banner: Banner | null
     about: About | null
 }>()
-
-// -----------------------------------------------------------------------------
-// SEO
-// -----------------------------------------------------------------------------
-
-const seoTitle =
-    'Nosotros | Historia y experiencia en madera | Industrias Husky'
-
-const seoDescription =
-    'Conoce la historia de Industrias Husky, nuestra experiencia en el tratamiento de madera, misión, visión y valores que respaldan nuestro compromiso con la calidad.'
-
-const canonicalUrl =
-    'https://industriashusky.com.mx/nosotros'
-
-const ogImage =
-    'https://industriashusky.com.mx/images/og-default.jpg'
-
-const aboutPageSchema = computed(() => ({
-    '@context': 'https://schema.org',
-    '@type': 'AboutPage',
-    name: seoTitle,
-    description: seoDescription,
-    url: canonicalUrl,
-    inLanguage: 'es-MX',
-    isPartOf: {
-        '@type': 'WebSite',
-        name: 'Industrias Husky',
-        url: 'https://industriashusky.com.mx/',
-    },
-    about: {
-        '@type': 'Organization',
-        name: 'Industrias Husky',
-        url: 'https://industriashusky.com.mx/',
-    },
-}))
-
-const aboutPageSchemaJson = computed(() =>
-    JSON.stringify(aboutPageSchema.value),
-)
 
 // -----------------------------------------------------------------------------
 // ICONOS DE VALORES
@@ -163,7 +127,7 @@ const historyGallery = computed(() => {
                 title: 'Nuestra historia',
                 description: props.about?.history ?? '',
                 image: null,
-                alt: 'Historia de Industrias Husky',
+                alt: 'Historia de Grupo Gilant',
             },
         ]
     }
@@ -173,7 +137,7 @@ const historyGallery = computed(() => {
         title: index === 0 ? 'Nuestra historia' : '',
         description: index === 0 ? (props.about?.history ?? '') : '',
         image: image.url,
-        alt: image.alt?.trim() || 'Imagen de la historia de Industrias Husky',
+        alt: image.alt?.trim() || 'Imagen de la historia de Grupo Gilant',
     }))
 })
 
@@ -221,108 +185,7 @@ function getValueIcon(icon?: string | null): LucideIcon {
 </script>
 
 <template>
-    <Head :title="seoTitle">
-        <!-- SEO PRINCIPAL -->
-        <meta
-            name="description"
-            :content="seoDescription"
-        />
-
-        <meta
-            name="author"
-            content="Industrias Husky"
-        />
-
-        <meta
-            name="robots"
-            content="index, follow"
-        />
-
-        <meta
-            name="language"
-            content="es-MX"
-        />
-
-        <meta
-            name="theme-color"
-            content="#243b30"
-        />
-
-        <!-- URL CANÓNICA -->
-        <link
-            rel="canonical"
-            :href="canonicalUrl"
-        />
-
-        <!-- OPEN GRAPH -->
-        <meta
-            property="og:type"
-            content="website"
-        />
-
-        <meta
-            property="og:site_name"
-            content="Industrias Husky"
-        />
-
-        <meta
-            property="og:title"
-            :content="seoTitle"
-        />
-
-        <meta
-            property="og:description"
-            :content="seoDescription"
-        />
-
-        <meta
-            property="og:url"
-            :content="canonicalUrl"
-        />
-
-        <meta
-            property="og:image"
-            :content="ogImage"
-        />
-
-        <meta
-            property="og:image:alt"
-            content="Industrias Husky, soluciones en madera"
-        />
-
-        <meta
-            property="og:locale"
-            content="es_MX"
-        />
-
-        <!-- TWITTER CARD -->
-        <meta
-            name="twitter:card"
-            content="summary_large_image"
-        />
-
-        <meta
-            name="twitter:title"
-            :content="seoTitle"
-        />
-
-        <meta
-            name="twitter:description"
-            :content="seoDescription"
-        />
-
-        <meta
-            name="twitter:image"
-            :content="ogImage"
-        />
-
-        <!-- DATOS ESTRUCTURADOS -->
-        <component
-            :is="'script'"
-            type="application/ld+json"
-            v-html="aboutPageSchemaJson"
-        />
-    </Head>
+    <SeoHead :seo="seo" />
 
     <div class="about-page">
         <GilantHeader />
@@ -348,7 +211,7 @@ function getValueIcon(icon?: string | null): LucideIcon {
                             </span>
 
                             <h1 class="about-title">
-                                Somos <span>Industrias Husky</span>
+                                Somos <span>Grupo Gilant</span>
                             </h1>
                         </div>
 
@@ -364,7 +227,7 @@ function getValueIcon(icon?: string | null): LucideIcon {
                                 v-else
                                 class="about-description"
                             >
-                                En Industrias Husky trabajamos para ofrecer
+                                En Grupo Gilant trabajamos para ofrecer
                                 soluciones en madera que respondan a las
                                 necesidades de cada proyecto, combinando
                                 calidad, experiencia y compromiso.
@@ -498,27 +361,27 @@ function getValueIcon(icon?: string | null): LucideIcon {
 
 <style scoped>
 /* =========================================================
-   NOSOTROS — INDUSTRIAS HUSKY
+   NOSOTROS — GRUPO GILANT
    Identidad: bosque, olivo, arena y madera
 ========================================================= */
 
 .about-page {
-    --husky-forest: #243b30;
-    --husky-forest-dark: #172b21;
-    --husky-olive: #78875b;
-    --husky-olive-light: #a5b18b;
-    --husky-sand: #e9e1d2;
-    --husky-cream: #f7f5ef;
-    --husky-paper: #fffefa;
-    --husky-wood: #b58b5b;
-    --husky-ink: #29372e;
-    --husky-muted: #727c72;
+    --page-forest: #243b30;
+    --page-forest-dark: #172b21;
+    --page-olive: #78875b;
+    --page-olive-light: #a5b18b;
+    --page-sand: #e9e1d2;
+    --page-cream: #f7f5ef;
+    --page-paper: #fffefa;
+    --page-wood: #b58b5b;
+    --page-ink: #29372e;
+    --page-muted: #727c72;
 
     width: 100%;
     min-width: 0;
     overflow: clip;
-    color: var(--husky-ink);
-    background: var(--husky-paper);
+    color: var(--page-ink);
+    background: var(--page-paper);
 }
 
 .about-container {
@@ -538,7 +401,7 @@ function getValueIcon(icon?: string | null): LucideIcon {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    color: var(--husky-olive);
+    color: var(--page-olive);
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.2em;
@@ -549,13 +412,13 @@ function getValueIcon(icon?: string | null): LucideIcon {
 .about-eyebrow::before {
     width: 28px;
     height: 1px;
-    background: var(--husky-wood);
+    background: var(--page-wood);
     content: '';
 }
 
 .about-title {
     margin: 22px 0 0;
-    color: var(--husky-forest);
+    color: var(--page-forest);
     font-family: 'Manrope', sans-serif;
     font-size: clamp(2.8rem, 5.5vw, 5.3rem);
     font-weight: 600;
@@ -565,12 +428,12 @@ function getValueIcon(icon?: string | null): LucideIcon {
 
 .about-title span {
     display: block;
-    color: var(--husky-olive);
+    color: var(--page-olive);
 }
 
 .about-heading {
     margin: 18px 0 24px;
-    color: var(--husky-forest);
+    color: var(--page-forest);
     font-family: 'Manrope', sans-serif;
     font-size: clamp(2.1rem, 3.8vw, 3.6rem);
     font-weight: 600;
@@ -579,7 +442,7 @@ function getValueIcon(icon?: string | null): LucideIcon {
 }
 
 .about-description {
-    color: var(--husky-muted);
+    color: var(--page-muted);
     font-size: 1rem;
     line-height: 1.95;
     white-space: pre-line;
@@ -588,7 +451,7 @@ function getValueIcon(icon?: string | null): LucideIcon {
 .section-description {
     max-width: 570px;
     margin: 0 auto;
-    color: var(--husky-muted);
+    color: var(--page-muted);
     font-size: 0.98rem;
     line-height: 1.9;
 }
@@ -598,7 +461,7 @@ function getValueIcon(icon?: string | null): LucideIcon {
 .about-intro {
     padding-top: clamp(85px, 10vw, 145px);
     padding-bottom: clamp(85px, 10vw, 145px);
-    background: var(--husky-paper);
+    background: var(--page-paper);
 }
 
 .intro-grid {
@@ -618,7 +481,7 @@ function getValueIcon(icon?: string | null): LucideIcon {
     width: 66px;
     height: 3px;
     margin-top: 34px;
-    background: var(--husky-wood);
+    background: var(--page-wood);
     content: '';
 }
 
@@ -638,7 +501,7 @@ function getValueIcon(icon?: string | null): LucideIcon {
 /* FILOSOFÍA */
 
 .about-purpose {
-    background: var(--husky-cream);
+    background: var(--page-cream);
 }
 
 .section-heading {
@@ -672,13 +535,13 @@ function getValueIcon(icon?: string | null): LucideIcon {
     padding: clamp(27px, 3vw, 40px);
     border: 1px solid #e2e5db;
     border-radius: 3px;
-    background: var(--husky-paper);
+    background: var(--page-paper);
     transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .purpose-card:hover {
     transform: translateY(-7px);
-    border-color: var(--husky-olive-light);
+    border-color: var(--page-olive-light);
     box-shadow: 0 20px 45px rgb(36 59 48 / 8%);
 }
 
@@ -701,13 +564,13 @@ function getValueIcon(icon?: string | null): LucideIcon {
 .purpose-icon {
     width: 34px;
     height: 34px;
-    color: var(--husky-olive);
+    color: var(--page-olive);
     stroke-width: 1.4;
 }
 
 .purpose-label {
     margin-bottom: 13px;
-    color: var(--husky-olive);
+    color: var(--page-olive);
     font-size: 0.69rem;
     font-weight: 800;
     letter-spacing: 0.14em;
@@ -718,7 +581,7 @@ function getValueIcon(icon?: string | null): LucideIcon {
     position: relative;
     z-index: 1;
     margin: 0 0 17px;
-    color: var(--husky-forest);
+    color: var(--page-forest);
     font-family: 'Manrope', sans-serif;
     font-size: 1.5rem;
     font-weight: 650;
@@ -729,7 +592,7 @@ function getValueIcon(icon?: string | null): LucideIcon {
     position: relative;
     z-index: 1;
     margin: 0;
-    color: var(--husky-muted);
+    color: var(--page-muted);
     font-size: 0.92rem;
     line-height: 1.9;
     white-space: pre-line;
@@ -754,7 +617,7 @@ function getValueIcon(icon?: string | null): LucideIcon {
 
 .about-values {
     overflow: hidden;
-    background: var(--husky-paper);
+    background: var(--page-paper);
 }
 
 .about-values::before {
@@ -821,15 +684,15 @@ function getValueIcon(icon?: string | null): LucideIcon {
 }
 
 .value-card:hover .value-icon-wrapper {
-    border-color: var(--husky-forest);
+    border-color: var(--page-forest);
     color: white;
-    background: var(--husky-forest);
+    background: var(--page-forest);
 }
 
 .value-icon {
     width: 26px;
     height: 26px;
-    color: var(--husky-forest);
+    color: var(--page-forest);
     stroke-width: 1.6;
 }
 
@@ -846,7 +709,7 @@ function getValueIcon(icon?: string | null): LucideIcon {
 
 .value-card h3 {
     margin: 0 0 13px;
-    color: var(--husky-forest);
+    color: var(--page-forest);
     font-family: 'Manrope', sans-serif;
     font-size: 1.2rem;
     font-weight: 700;
@@ -855,7 +718,7 @@ function getValueIcon(icon?: string | null): LucideIcon {
 
 .value-card p {
     margin: 0;
-    color: var(--husky-muted);
+    color: var(--page-muted);
     font-size: 0.88rem;
     line-height: 1.85;
     white-space: pre-line;
@@ -866,7 +729,7 @@ function getValueIcon(icon?: string | null): LucideIcon {
     height: 2px;
     margin-top: auto;
     padding-top: 23px;
-    border-bottom: 2px solid var(--husky-wood);
+    border-bottom: 2px solid var(--page-wood);
     transition: width 0.3s ease;
 }
 

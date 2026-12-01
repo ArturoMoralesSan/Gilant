@@ -2,7 +2,7 @@
 <html lang="und" dir="auto" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 
 <head>
-  <title>Nueva cotización | Industrias Husky</title>
+  <title>Nueva cotización | Grupo Gilant</title>
   <!--[if !mso]><!-->
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <!--<![endif]-->
@@ -91,11 +91,11 @@
 
 <body style="word-spacing:normal;background-color:#f2f5f2;">
   <div style="display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">Se ha recibido una nueva solicitud de cotización.</div>
-  <div aria-label="Nueva cotización | Industrias Husky" aria-roledescription="email" role="article" lang="und" dir="auto" style="word-spacing:normal;background-color:#f2f5f2;">
+  <div aria-label="Nueva cotización | Grupo Gilant" aria-roledescription="email" role="article" lang="und" dir="auto" style="word-spacing:normal;background-color:#f2f5f2;">
     <!-- CABECERA -->
-    <!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" class="" role="presentation" style="width:600px;" width="600" bgcolor="#34463a" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
-    <div style="background:#34463a;background-color:#34463a;margin:0px auto;max-width:600px;">
-      <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#34463a;background-color:#34463a;width:100%;">
+    <!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" class="" role="presentation" style="width:600px;" width="600" bgcolor="#f7f4ec" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+    <div style="background:#f7f4ec;background-color:#f7f4ec;margin:0px auto;max-width:600px;">
+      <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#f7f4ec;background-color:#f7f4ec;width:100%;">
         <tbody>
           <tr>
             <td style="direction:ltr;font-size:0px;padding:26px 30px;text-align:center;">
@@ -112,8 +112,8 @@
                                 <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;border-spacing:0px;">
                                   <tbody>
                                     <tr>
-                                      <td style="width:145px;">
-                                        <img alt="Industrias Husky" src="{{ $logoUrl }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="145" height="auto">
+                                      <td style="width:72px;">
+                                        <img alt="Grupo Gilant" src="{{ $logoUrl }}" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="72" height="auto">
                                       </td>
                                     </tr>
                                   </tbody>
@@ -161,7 +161,7 @@
                             </tr>
                             <tr>
                               <td align="left" style="font-size:0px;padding:0 0 22px;word-break:break-word;">
-                                <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;font-weight:400;line-height:24px;text-align:left;color:#526158;">Se ha registrado una nueva solicitud a través del sitio web de Industrias Husky. A continuación, encontrarás los datos proporcionados por el cliente.</div>
+                                <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:15px;font-weight:400;line-height:24px;text-align:left;color:#526158;">Se ha registrado una nueva solicitud a través del sitio web de Grupo Gilant. A continuación, encontrarás los datos proporcionados por el cliente.</div>
                               </td>
                             </tr>
                             <tr>
@@ -371,7 +371,7 @@
                           <tbody>
                             <tr>
                               <td align="center" style="font-size:0px;padding:0 0 5px;word-break:break-word;">
-                                <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;font-weight:bold;letter-spacing:1px;line-height:24px;text-align:center;color:#243b30;">INDUSTRIAS HUSKY</div>
+                                <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:13px;font-weight:bold;letter-spacing:1px;line-height:24px;text-align:center;color:#243b30;">GRUPO GILANT</div>
                               </td>
                             </tr>
                             <tr>
@@ -384,12 +384,12 @@
                             </tr>
                             <tr>
                               <td align="center" style="font-size:0px;padding:0;word-break:break-word;">
-                                <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:11px;font-weight:400;line-height:18px;text-align:center;color:#929b92;">Este correo es una notificación automática del sistema de Industrias Husky. Por favor, no respondas a este mensaje.</div>
+                                <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:11px;font-weight:400;line-height:18px;text-align:center;color:#929b92;">Este correo es una notificación automática del sistema de Grupo Gilant. Por favor, no respondas a este mensaje.</div>
                               </td>
                             </tr>
                             <tr>
                               <td align="center" style="font-size:0px;padding:10px 0 0;word-break:break-word;">
-                                <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:11px;font-weight:400;line-height:24px;text-align:center;color:#929b92;">&copy; {{ date('Y') }} Industrias Husky. Todos los derechos reservados.</div>
+                                <div style="font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:11px;font-weight:400;line-height:24px;text-align:center;color:#929b92;">&copy; {{ date('Y') }} Grupo Gilant. Todos los derechos reservados.</div>
                               </td>
                             </tr>
                           </tbody>

@@ -63,7 +63,7 @@ const sections = [
     },
     {
         title: 'Historia',
-        description: 'Trayectoria de Industrias Husky.',
+        description: 'Trayectoria de Grupo Gilant.',
         field: 'history',
         icon: BookOpen,
     },
@@ -118,7 +118,7 @@ defineOptions({
     <div class="flex h-full flex-1 flex-col gap-5 overflow-x-hidden p-4 sm:p-6">
         <PageHeader
             title="Acerca de nosotros"
-            description="Administra la información institucional de Industrias Husky."
+            description="Administra la información institucional de Grupo Gilant."
             section="Contenido"
             :icon="Building2"
             :action-icon="about ? Pencil : Plus"
@@ -144,7 +144,7 @@ defineOptions({
 
                 <p class="mt-1 max-w-md text-sm leading-6 text-[#718277]">
                     Todavía no has agregado la información institucional
-                    de Industrias Husky.
+                    de Grupo Gilant.
                 </p>
             </div>
         </div>
@@ -352,7 +352,7 @@ defineOptions({
                             </h2>
 
                             <p class="mt-0.5 text-xs text-[#718277]">
-                                Fotografías de Industrias Husky.
+                                Fotografías de Grupo Gilant.
                             </p>
                         </div>
                     </div>
@@ -377,7 +377,7 @@ defineOptions({
                         <div class="relative aspect-[4/3] bg-[#F2F7F4]">
                             <img
                                 :src="image.url"
-                                :alt="image.alt || 'Imagen de Industrias Husky'"
+                                :alt="image.alt || 'Imagen de Grupo Gilant'"
                                 class="h-full w-full object-cover"
                                 loading="lazy"
                             />

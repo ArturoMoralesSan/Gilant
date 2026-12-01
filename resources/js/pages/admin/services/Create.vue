@@ -93,14 +93,14 @@ function submit(): void {
 </script>
 
 <template>
-    <Head title="Crear servicio | Industrias Husky" />
+    <Head title="Crear servicio | Grupo Gilant" />
 
     <div
         class="flex h-full flex-1 flex-col gap-5 overflow-x-auto bg-[#F2F7F4] p-4 sm:p-5"
     >
         <PageHeader
             title="Crear servicio"
-            description="Registra un servicio para el sitio web de Industrias Husky."
+            description="Registra un servicio para el sitio web de Grupo Gilant."
             section="Servicios"
             :icon="BriefcaseBusiness"
             :action-icon="ArrowLeft"

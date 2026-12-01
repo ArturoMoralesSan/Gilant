@@ -1,5 +1,5 @@
 /* =========================================================
-   INDUSTRIAS HUSKY
+   GRUPO GILANT
    ADMIN CONTENT / SIDEBAR INSET
    Laravel + Inertia + Vue 3 + Tailwind
    ========================================================= */
@@ -17,19 +17,19 @@
 
     --zoo-content-radius: 14px;
 
-    /* Paleta de Industrias Husky */
-    --husky-forest: #34463a;
-    --husky-forest-deep: #223a2d;
-    --husky-burgundy: #741203;
-    --husky-olive: #005a25;
-    --husky-sage: #e7e9df;
-    --husky-linen: #f1eee8;
-    --husky-paper: #f9f8f6;
-    --husky-ink: #293a30;
-    --husky-muted: #69766b;
-    --husky-line: rgba(0, 90, 37, 0.15);
-    --husky-soft-line: rgba(0, 90, 37, 0.09);
-    --husky-accent: #d8dfd0;
+    /* Paleta de Grupo Gilant */
+    --admin-forest: #34463a;
+    --admin-forest-deep: #223a2d;
+    --admin-burgundy: #741203;
+    --admin-olive: #005a25;
+    --admin-sage: #e7e9df;
+    --admin-linen: #f1eee8;
+    --admin-paper: #f9f8f6;
+    --admin-ink: #293a30;
+    --admin-muted: #69766b;
+    --admin-line: rgba(0, 90, 37, 0.15);
+    --admin-soft-line: rgba(0, 90, 37, 0.09);
+    --admin-accent: #d8dfd0;
 }
 
 /* =========================================================
@@ -145,9 +145,9 @@ main.mx-auto.flex.h-full.w-full.max-w-7xl select,
 main.mx-auto.flex.h-full.w-full.max-w-7xl textarea {
     max-width: 100%;
     font-family: 'DM Sans', sans-serif;
-    color: var(--husky-ink);
+    color: var(--admin-ink);
     background-color: #ffffff;
-    border-color: var(--husky-line);
+    border-color: var(--admin-line);
     border-radius: 10px;
     transition:
         border-color 250ms ease,
@@ -160,7 +160,7 @@ main.mx-auto.flex.h-full.w-full.max-w-7xl textarea {
 [data-slot="sidebar-inset"] textarea::placeholder,
 main.mx-auto.flex.h-full.w-full.max-w-7xl input::placeholder,
 main.mx-auto.flex.h-full.w-full.max-w-7xl textarea::placeholder {
-    color: var(--husky-muted);
+    color: var(--admin-muted);
     opacity: 1;
 }
 
@@ -181,7 +181,7 @@ main.mx-auto.flex.h-full.w-full.max-w-7xl textarea:hover:not(:focus):not(:disabl
 main.mx-auto.flex.h-full.w-full.max-w-7xl input:focus,
 main.mx-auto.flex.h-full.w-full.max-w-7xl select:focus,
 main.mx-auto.flex.h-full.w-full.max-w-7xl textarea:focus {
-    border-color: var(--husky-olive);
+    border-color: var(--admin-olive);
     outline: none;
     box-shadow: 0 0 0 3px rgba(0, 90, 37, 0.1);
     background-color: #ffffff;
@@ -196,8 +196,8 @@ main.mx-auto.flex.h-full.w-full.max-w-7xl textarea:focus {
 main.mx-auto.flex.h-full.w-full.max-w-7xl input:disabled,
 main.mx-auto.flex.h-full.w-full.max-w-7xl select:disabled,
 main.mx-auto.flex.h-full.w-full.max-w-7xl textarea:disabled {
-    background-color: var(--husky-linen);
-    color: var(--husky-muted);
+    background-color: var(--admin-linen);
+    color: var(--admin-muted);
     cursor: not-allowed;
     opacity: 0.7;
 }

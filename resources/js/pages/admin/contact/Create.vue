@@ -78,7 +78,7 @@ defineOptions({
                             id="email"
                             v-model="form.email"
                             type="email"
-                            placeholder="contacto@industriashusky.com.mx"
+                            placeholder="contacto@gilant.com.mx"
                             class="w-full rounded-xl border border-[#DCE7DF] bg-white px-4 py-3 text-sm text-[#244334] outline-none transition placeholder:text-[#9AAFA1] focus:border-[#187744] focus:ring-2 focus:ring-[#187744]/10"
                         />
                         <p v-if="form.errors.email" class="text-xs text-red-600">
@@ -94,7 +94,7 @@ defineOptions({
                             id="address"
                             v-model="form.address"
                             rows="3"
-                            placeholder="Dirección de Industrias Husky"
+                            placeholder="Dirección de Grupo Gilant"
                             class="w-full resize-y rounded-xl border border-[#DCE7DF] bg-white px-4 py-3 text-sm text-[#244334] outline-none transition placeholder:text-[#9AAFA1] focus:border-[#187744] focus:ring-2 focus:ring-[#187744]/10"
                         />
                         <p v-if="form.errors.address" class="text-xs text-red-600">

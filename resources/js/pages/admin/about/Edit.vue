@@ -272,14 +272,14 @@ function submit(): void {
 </script>
 
 <template>
-    <Head title="Editar Acerca de nosotros | Industrias Husky" />
+    <Head title="Editar Acerca de nosotros | Grupo Gilant" />
 
     <div
         class="flex h-full flex-1 flex-col gap-5 overflow-x-auto bg-[#F2F7F4] p-4 sm:p-5"
     >
         <PageHeader
             title="Editar Acerca de nosotros"
-            description="Modifica la información institucional que se muestra en el sitio web de Industrias Husky."
+            description="Modifica la información institucional que se muestra en el sitio web de Grupo Gilant."
             section="Contenido"
             :icon="Building2"
             :action-icon="ArrowLeft"
@@ -291,7 +291,7 @@ function submit(): void {
             <!-- Quiénes somos -->
             <AdminCard
                 title="Quiénes somos"
-                description="Presenta a Industrias Husky y explica quiénes somos como empresa."
+                description="Presenta a Grupo Gilant y explica quiénes somos como empresa."
                 :icon="Building2"
             >
                 <div class="form-field">
@@ -303,7 +303,7 @@ function submit(): void {
                         id="who_we_are"
                         v-model="form.who_we_are"
                         rows="5"
-                        placeholder="Describe a Industrias Husky, su actividad y lo que la distingue..."
+                        placeholder="Describe a Grupo Gilant, su actividad y lo que la distingue..."
                         :class="[
                             'form-input resize-y',
                             form.errors.who_we_are && 'form-input-error',
@@ -335,7 +335,7 @@ function submit(): void {
                         id="history"
                         v-model="form.history"
                         rows="5"
-                        placeholder="Describe cómo comenzó Industrias Husky y su evolución..."
+                        placeholder="Describe cómo comenzó Grupo Gilant y su evolución..."
                         :class="[
                             'form-input resize-y',
                             form.errors.history && 'form-input-error',
@@ -364,7 +364,7 @@ function submit(): void {
                             id="mission"
                             v-model="form.mission"
                             rows="6"
-                            placeholder="Escribe la misión de Industrias Husky..."
+                            placeholder="Escribe la misión de Grupo Gilant..."
                             :class="[
                                 'form-input resize-y',
                                 form.errors.mission && 'form-input-error',
@@ -391,7 +391,7 @@ function submit(): void {
                             id="vision"
                             v-model="form.vision"
                             rows="6"
-                            placeholder="Escribe la visión de Industrias Husky..."
+                            placeholder="Escribe la visión de Grupo Gilant..."
                             :class="[
                                 'form-input resize-y',
                                 form.errors.vision && 'form-input-error',
@@ -420,7 +420,7 @@ function submit(): void {
                         id="objectives"
                         v-model="form.objectives"
                         rows="5"
-                        placeholder="Describe los objetivos de Industrias Husky..."
+                        placeholder="Describe los objetivos de Grupo Gilant..."
                         :class="[
                             'form-input resize-y',
                             form.errors.objectives && 'form-input-error',
@@ -436,7 +436,7 @@ function submit(): void {
             <!-- Valores -->
             <AdminCard
                 title="Nuestros valores"
-                description="Administra los valores que representan la identidad y filosofía de Industrias Husky."
+                description="Administra los valores que representan la identidad y filosofía de Grupo Gilant."
                 :icon="HeartHandshake"
             >
                 <div class="flex flex-col gap-4">
@@ -670,7 +670,7 @@ function submit(): void {
             <!-- Galería -->
             <AdminCard
                 title="Galería de imágenes"
-                description="Administra las fotografías de las instalaciones, procesos y equipo de Industrias Husky."
+                description="Administra las fotografías de las instalaciones, procesos y equipo de Grupo Gilant."
                 :icon="ImagePlus"
             >
                 <GalleryDropzone

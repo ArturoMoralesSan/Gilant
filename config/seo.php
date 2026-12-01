@@ -5,7 +5,7 @@ declare(strict_types=1);
 /**
  * Laravel SEO Configuration
  *
- * Industrias Husky
+ * Grupo Gilant
  *
  * @see https://github.com/rankbeam/laravel-seo
  */
@@ -20,17 +20,17 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'site_name' => env('APP_NAME', 'Industrias Husky'),
+    'site_name' => env('APP_NAME', 'Grupo Gilant'),
 
-    'title_suffix' => ' | ' . env('APP_NAME', 'Industrias Husky'),
+    'title_suffix' => ' | ' . env('APP_NAME', 'Grupo Gilant'),
 
     'title_suffix_skip_when_contains' => [
-        'Industrias Husky',
+        'Grupo Gilant',
     ],
 
     'default_og_image' => env(
         'SEO_DEFAULT_OG_IMAGE',
-        '/images/og-default.jpg'
+        '/images/og-default.png'
     ),
 
     /*
@@ -254,15 +254,18 @@ return [
         'max_urls_per_sitemap' => 50000,
 
         /*
-         * No Eloquent models are registered yet.
-         * Dynamic content can be added here when the corresponding
-         * models implement HasSEO or Sitemapable.
+         * Contenido dinámico: cada modelo implementa Sitemapable
+         * y solo incluye registros activos.
          */
 
-        'models' => [],
+        'models' => [
+            App\Models\Product::class,
+            App\Models\Service::class,
+            App\Models\Project::class,
+        ],
 
         /*
-         * Main public pages of Industrias Husky.
+         * Main public pages of Grupo Gilant.
          */
 
         'static_urls' => [
@@ -290,6 +293,11 @@ return [
                 'url' => '/proyectos',
                 'priority' => 0.8,
                 'changefreq' => 'weekly',
+            ],
+            [
+                'url' => '/preguntas-frecuentes',
+                'priority' => 0.6,
+                'changefreq' => 'monthly',
             ],
         ],
 
@@ -325,12 +333,12 @@ return [
 
         'title' => env(
             'SEO_LLMS_TXT_TITLE',
-            'Industrias Husky'
+            'Grupo Gilant'
         ),
 
         'description' => env(
             'SEO_LLMS_TXT_DESCRIPTION',
-            'Soluciones en madera de pino impregnada y maderas tropicales para proyectos de construcción, infraestructura e industria.'
+            'Construcción en madera estructural y obra exterior: muelles, decks, pérgolas, puentes, cabañas y estructuras de madera en México.'
         ),
 
         'sources' => [],
@@ -421,7 +429,7 @@ return [
         'in_language' => true,
 
         'organization' => [
-            'name' => env('APP_NAME', 'Industrias Husky'),
+            'name' => env('APP_NAME', 'Grupo Gilant'),
 
             'url' => env('APP_URL'),
 
@@ -429,13 +437,13 @@ return [
         ],
 
         'publisher' => [
-            'name' => env('APP_NAME', 'Industrias Husky'),
+            'name' => env('APP_NAME', 'Grupo Gilant'),
 
             'logo' => env('SEO_PUBLISHER_LOGO'),
         ],
 
         'website' => [
-            'name' => env('APP_NAME', 'Industrias Husky'),
+            'name' => env('APP_NAME', 'Grupo Gilant'),
 
             'url' => env('APP_URL'),
         ],

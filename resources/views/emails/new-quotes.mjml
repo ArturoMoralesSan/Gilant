@@ -1,6 +1,6 @@
 <mjml>
   <mj-head>
-    <mj-title>Nueva cotización | Industrias Husky</mj-title>
+    <mj-title>Nueva cotización | Grupo Gilant</mj-title>
     <mj-preview>Se ha recibido una nueva solicitud de cotización.</mj-preview>
 
     <mj-attributes>
@@ -36,15 +36,15 @@
 
     <!-- CABECERA -->
     <mj-section
-      background-color="#34463a"
+      background-color="#f7f4ec"
       padding="26px 30px"
     >
       <mj-column width="100%">
         <mj-image
             src="{{ $logoUrl }}"
-            alt="Industrias Husky"
+            alt="Grupo Gilant"
             align="center"
-            width="145px"
+            width="72px"
             padding="0"
         />
       </mj-column>
@@ -79,7 +79,7 @@
 
         <mj-text padding="0 0 22px">
           Se ha registrado una nueva solicitud a través del sitio web
-          de Industrias Husky. A continuación, encontrarás los datos
+          de Grupo Gilant. A continuación, encontrarás los datos
           proporcionados por el cliente.
         </mj-text>
 
@@ -220,7 +220,7 @@
           letter-spacing="1px"
           padding="0 0 5px"
         >
-          INDUSTRIAS HUSKY
+          GRUPO GILANT
         </mj-text>
 
         <mj-divider
@@ -236,7 +236,7 @@
           padding="0"
         >
           Este correo es una notificación automática del sistema
-          de Industrias Husky. Por favor, no respondas a este mensaje.
+          de Grupo Gilant. Por favor, no respondas a este mensaje.
         </mj-text>
 
         <mj-text
@@ -245,7 +245,7 @@
           font-size="11px"
           padding="10px 0 0"
         >
-          &copy; {{ date('Y') }} Industrias Husky. Todos los derechos reservados.
+          &copy; {{ date('Y') }} Grupo Gilant. Todos los derechos reservados.
         </mj-text>
 
       </mj-column>

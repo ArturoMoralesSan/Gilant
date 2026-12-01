@@ -78,14 +78,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <Head title="Crear cliente | Industrias Husky" />
+    <Head title="Crear cliente | Grupo Gilant" />
 
     <div
         class="flex h-full flex-1 flex-col gap-5 overflow-x-auto bg-[#F2F7F4] p-4 sm:p-5"
     >
         <PageHeader
             title="Crear cliente"
-            description="Registra un cliente para mostrar su logotipo en el sitio web de Industrias Husky."
+            description="Registra un cliente para mostrar su logotipo en el sitio web de Grupo Gilant."
             section="Clientes"
             :icon="Users"
             :action-icon="ArrowLeft"

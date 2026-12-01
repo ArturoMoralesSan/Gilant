@@ -129,7 +129,7 @@ onUnmounted(() => {
                                 v-model="form.title"
                                 type="text"
                                 maxlength="255"
-                                placeholder="Ej. Bienvenido a Husky"
+                                placeholder="Ej. Bienvenido a Gilant"
                                 required
                                 :class="[
                                     'form-input pl-11',

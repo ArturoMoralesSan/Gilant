@@ -59,7 +59,7 @@ class UserSeeder extends Seeder
 
         $adminUser = User::updateOrCreate(
             [
-                'email' => 'admin@industriashusky.com.mx',
+                'email' => 'admin@gilant.com.mx',
             ],
             [
                 'name' => 'Administrador',
