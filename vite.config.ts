@@ -15,6 +15,10 @@ export default defineConfig({
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
                 }),
+                // Títulos del sitio público (--gilant-font-serif).
+                bunny('Source Serif 4', {
+                    weights: [400, 500],
+                }),
             ],
         }),
         inertia(),

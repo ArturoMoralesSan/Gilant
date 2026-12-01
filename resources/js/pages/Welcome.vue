@@ -22,6 +22,7 @@ import GilantHero from '@/components/GilantHero.vue'
 import ItemCards from '@/components/ItemCards.vue'
 
 import SeoHead from '@/components/SeoHead.vue'
+import { telHref, whatsappHref } from '@/lib/phone'
 import type { SeoData } from '@/components/SeoHead.vue'
 
 import '../../css/gilant-landing.css'
@@ -426,29 +427,18 @@ const contactPhones = computed(() =>
     ].filter((phone): phone is string => Boolean(phone)),
 )
 
-const whatsappNumber = computed(() => {
-    const number =
-        props.contact?.whatsapp ||
-        props.contact?.phone_primary ||
-        ''
-
-    return number.replace(/\D/g, '')
-})
-
-const whatsappUrl = computed(() => {
-    const message = encodeURIComponent(
-        'Hola, me gustaría solicitar información sobre sus productos y servicios.',
-    )
-
-    return whatsappNumber.value
-        ? `https://wa.me/${whatsappNumber.value}?text=${message}`
-        : null
-})
+const whatsappUrl = computed(
+    () =>
+        whatsappHref(
+            props.contact?.whatsapp || props.contact?.phone_primary,
+            'Hola, me gustaría solicitar información sobre sus servicios.',
+        ) || null,
+)
 
 const contactBackgroundImage = '/images/contact-background.jpeg'
 
 function phoneUrl(phone: string) {
-    return `tel:${phone.replace(/[^\d+]/g, '')}`
+    return telHref(phone)
 }
 </script>
 
@@ -464,6 +454,11 @@ function phoneUrl(phone: string) {
                 :banner="props.banner"
                 scroll-target="#nosotros"
                 min-height="80vh"
+                title="Construimos con madera donde la arquitectura se encuentra con la naturaleza."
+                eyebrow="Construcción en madera estructural"
+                description="Más de 10 años diseñando y construyendo muelles, decks, puentes, pérgolas y estructuras de madera para hoteles y desarrollos en todo México."
+                button-text="Solicitar cotización"
+                button-url="#contacto"
             />
 
             <!-- ----------------------------------------------------------------
@@ -685,8 +680,10 @@ function phoneUrl(phone: string) {
                         </h2>
 
                         <p>
-                            Cuéntanos sobre tu proyecto. Nuestro equipo está listo
-                            para ayudarte a encontrar la solución adecuada.
+                            Cuéntanos qué necesitas construir. En Grupo Gilant
+                            estamos listos para revisar tus ideas, resolver tus
+                            dudas y definir contigo el siguiente paso para
+                            llevar tu proyecto a obra.
                         </p>
                     </div>
 
@@ -814,11 +811,12 @@ function phoneUrl(phone: string) {
                         <span>SOLICITA UNA COTIZACIÓN</span>
 
                         <h3>
-                            Cuéntanos qué tienes en mente.
+                            Recibe una propuesta a la medida.
                         </h3>
 
                         <p>
-                            Completa el formulario y nos pondremos en contacto contigo.
+                            Completa el formulario y te contactaremos para revisar
+                            los detalles de tu obra.
                         </p>
                     </div>
 
@@ -1172,9 +1170,9 @@ function phoneUrl(phone: string) {
 .gilant-clients-heading h2 {
     margin: 0;
     color: #25352d;
-    font-family: var(--gilant-font-heading);
+    font-family: var(--gilant-font-serif);
     font-size: clamp(1.8rem, 3vw, 2.5rem);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.2;
 }
 
@@ -1377,11 +1375,11 @@ function phoneUrl(phone: string) {
 .gilant-contact-heading h2 {
     margin: 0;
     color: #fff;
-    font-family: var(--gilant-font-heading);
+    font-family: var(--gilant-font-serif);
     font-size: clamp(2rem, 4vw, 3.1rem);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.12;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.015em;
 }
 
 .gilant-contact-heading > p:last-child {
@@ -1544,9 +1542,9 @@ a.gilant-contact-information-item:hover {
 .gilant-contact-form-heading h3 {
     margin: 8px 0 5px;
     color: #fff;
-    font-family: var(--gilant-font-heading);
+    font-family: var(--gilant-font-serif);
     font-size: clamp(1.35rem, 2.5vw, 1.8rem);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.25;
 }
 
@@ -1980,7 +1978,7 @@ a.gilant-contact-information-item:hover {
 .gilant-woods-title {
     margin: 0;
     color: var(--gilant-cream);
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--gilant-font-serif);
     font-size: clamp(32px, 4vw, 48px);
     font-weight: 400;
     line-height: 1.12;
@@ -2025,7 +2023,7 @@ a.gilant-contact-information-item:hover {
 .gilant-woods-content h3 {
     margin: 0 0 6px;
     color: var(--gilant-cream);
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--gilant-font-serif);
     font-size: 20px;
     font-weight: 400;
 }
@@ -2051,7 +2049,7 @@ a.gilant-contact-information-item:hover {
     align-items: center;
     gap: 9px;
     color: var(--gilant-cream);
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--gilant-font-serif);
     font-size: 16px;
 }
 

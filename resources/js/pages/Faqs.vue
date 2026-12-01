@@ -135,6 +135,9 @@ function clearSearch() {
                 :banner="props.banner"
                 scroll-target="#preguntas"
                 min-height="60vh"
+                title="Preguntas frecuentes"
+                eyebrow="Ayuda"
+                description="Resolvemos las dudas más comunes sobre nuestros proyectos en madera."
             />
 
             <!-- PREGUNTAS FRECUENTES -->
@@ -150,11 +153,11 @@ function clearSearch() {
                             CENTRO DE AYUDA
                         </p>
 
-                        <h1
+                        <h2
                             class="mt-4 text-3xl font-medium tracking-tight text-[#25352d] sm:text-4xl lg:text-5xl"
                         >
                             ¿Cómo podemos ayudarte?
-                        </h1>
+                        </h2>
 
                         <p
                             class="mx-auto mt-5 max-w-2xl text-sm leading-8 text-[#718075] sm:text-base"

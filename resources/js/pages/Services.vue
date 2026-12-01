@@ -90,6 +90,9 @@ const maquila = computed(() =>
                 :banner="props.banner"
                 scroll-target="#catalogo-servicios"
                 min-height="60vh"
+                title="Diseño, ingeniería y construcción en madera"
+                eyebrow="Servicios"
+                description="Muelles y marinas, decks, pérgolas, puentes, cabañas y estructuras mass timber."
             />
 
             <!-- INTRODUCCIÓN GENERAL -->
@@ -104,10 +107,10 @@ const maquila = computed(() =>
                                 LO QUE HACEMOS
                             </span>
 
-                            <h1 class="services-title">
+                            <h2 class="services-title">
                                 Soluciones en madera
                                 <span>para cada proyecto.</span>
-                            </h1>
+                            </h2>
                         </div>
 
                         <div class="services-intro-content">
@@ -232,10 +235,10 @@ const maquila = computed(() =>
 .services-title {
     margin: 22px 0 0;
     color: var(--page-forest);
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--gilant-font-serif);
     font-size: clamp(2.8rem, 5.5vw, 5.3rem);
-    font-weight: 600;
-    letter-spacing: -0.075em;
+    font-weight: 400;
+    letter-spacing: -0.015em;
     line-height: 1.02;
 }
 

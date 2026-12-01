@@ -1,8 +1,36 @@
 
 <script setup lang="ts">
-import { nextTick, onMounted } from 'vue'
+import GilantLogoMark from '@/components/GilantLogoMark.vue'
+import { usePage } from '@inertiajs/vue3'
+import { ArrowUp, ArrowUpRight } from 'lucide-vue-next'
+import { computed, nextTick, onMounted } from 'vue'
+import { telHref, whatsappHref } from '@/lib/phone'
 
 const year = new Date().getFullYear()
+
+// Contacto administrado desde el admin, con los datos del portafolio de respaldo.
+const page = usePage<{
+    siteContact?: {
+        email: string | null
+        phone_primary: string | null
+        whatsapp: string | null
+    } | null
+}>()
+
+const contact = computed(() => {
+    const data = page.props.siteContact
+
+    const phone = data?.phone_primary || '+52 1 618 189 2080'
+    const whatsapp = data?.whatsapp || '618 189 2080'
+
+    return {
+        email: data?.email || 'info@gilant.com.mx',
+        phone,
+        phoneHref: telHref(phone),
+        whatsapp,
+        whatsappHref: whatsappHref(whatsapp),
+    }
+})
 
 const links = [
     { label: 'Inicio', href: '/', page: true },
@@ -82,6 +110,8 @@ onMounted(() => {
                     aria-label="Grupo Gilant, inicio"
                     @click.prevent="navigateToSection('#inicio')"
                 >
+                    <GilantLogoMark class="gilant-brand-mark" />
+
                     <span class="gilant-brand-text">
                         GRUPO GILANT
                     </span>
@@ -128,29 +158,29 @@ onMounted(() => {
                     HABLEMOS DE TU PROYECTO
                 </p>
 
-                <a href="tel:+526188357190">
+                <a :href="contact.phoneHref">
                     <span class="gilant-footer-contact-label">
                         TELÉFONO
                     </span>
-                    <span>618 835 7190</span>
+                    <span>{{ contact.phone }}</span>
                 </a>
 
                 <a
-                    href="https://wa.me/526181892080"
+                    :href="contact.whatsappHref"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
                     <span class="gilant-footer-contact-label">
                         WHATSAPP
                     </span>
-                    <span>618 189 2080</span>
+                    <span>{{ contact.whatsapp }}</span>
                 </a>
 
-                <a href="mailto:info@gilant.com.mx">
+                <a :href="`mailto:${contact.email}`">
                     <span class="gilant-footer-contact-label">
                         CORREO ELECTRÓNICO
                     </span>
-                    <span>info@gilant.com.mx</span>
+                    <span>{{ contact.email }}</span>
                 </a>
 
                 <a
@@ -159,7 +189,7 @@ onMounted(() => {
                     @click.prevent="navigateToSection('#contacto')"
                 >
                     Solicitar cotización
-                    <span>↗</span>
+                    <ArrowUpRight :size="15" aria-hidden="true" />
                 </a>
             </div>
 
@@ -170,7 +200,7 @@ onMounted(() => {
                 aria-label="Volver al inicio"
                 @click.prevent="navigateToSection('#inicio')"
             >
-                <span>↑</span>
+                <span><ArrowUp :size="16" aria-hidden="true" /></span>
                 <small>VOLVER ARRIBA</small>
             </a>
         </div>
@@ -242,15 +272,23 @@ onMounted(() => {
 .gilant-footer-brand-column .gilant-brand {
     display: inline-flex;
     align-items: center;
+    gap: 14px;
     text-decoration: none;
+}
+
+.gilant-brand-mark {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 auto;
+    color: var(--gilant-gold);
 }
 
 .gilant-brand-text {
     color: #fffefa;
-    font-family: 'Manrope', sans-serif;
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
+    font-family: var(--gilant-font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
     white-space: nowrap;
 }
 
@@ -258,7 +296,7 @@ onMounted(() => {
     max-width: 310px;
     margin: 27px 0 24px;
     color: rgb(247 244 236 / 68%);
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--gilant-font-sans);
     font-size: 0.88rem;
     font-weight: 400;
     line-height: 1.85;
@@ -512,7 +550,7 @@ onMounted(() => {
     }
 
     .gilant-brand-text {
-        font-size: 19px;
+        font-size: 15px;
     }
 
     .gilant-footer-description {

@@ -41,8 +41,13 @@
        TIPOGRAFÍA
     ===================================================== */
 
-    --gilant-font-heading: 'Manrope', sans-serif;
-    --gilant-font-body: inherit;
+    /* Títulos: serif editorial. Texto e interfaz: Instrument Sans.
+       Ambas se cargan con el plugin de fuentes de Vite (vite.config.ts). */
+    --gilant-font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --gilant-font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --gilant-font-heading: var(--gilant-font-serif);
+    --gilant-font-body: var(--gilant-font-sans);
 
     --gilant-text-xs: 0.75rem;
     --gilant-text-sm: 0.875rem;

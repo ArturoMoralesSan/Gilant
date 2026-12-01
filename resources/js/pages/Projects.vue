@@ -74,6 +74,9 @@ const projects = computed(() =>
                 :banner="props.banner"
                 scroll-target="#catalogo-proyectos"
                 min-height="60vh"
+                title="Proyectos en madera que trascienden"
+                eyebrow="Proyectos"
+                description="Obras para hoteles, desarrollos turísticos y residenciales en todo México."
             />
 
             <!-- CATÁLOGO DE PROYECTOS -->

@@ -891,11 +891,11 @@ onUnmounted(() => {
 .service-information h1 {
     margin: 0;
     color: #243b30;
-    font-family: Manrope, sans-serif;
+    font-family: var(--gilant-font-serif);
     font-size: clamp(32px, 3.5vw, 47px);
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.16;
-    letter-spacing: -.045em;
+    letter-spacing: -0.015em;
     overflow-wrap: anywhere;
 }
 

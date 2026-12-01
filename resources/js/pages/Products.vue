@@ -82,6 +82,9 @@ const products = computed(() =>
                 :banner="props.banner"
                 scroll-target="#catalogo-productos"
                 min-height="60vh"
+                title="Productos de madera"
+                eyebrow="Productos"
+                description="Maderas tratadas y tropicales para estructuras y obra exterior."
             />
 
             <!-- CATÁLOGO DE PRODUCTOS -->

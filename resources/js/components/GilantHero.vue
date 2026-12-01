@@ -20,12 +20,35 @@ const props = withDefaults(
         banner: Banner | null
         scrollTarget?: string
         minHeight?: string
+        // Textos de respaldo cuando no hay banner activo en el admin.
+        title?: string
+        eyebrow?: string
+        description?: string
+        buttonText?: string
+        buttonUrl?: string
     }>(),
     {
         scrollTarget: '#nosotros',
         minHeight: '90vh',
+        title: '',
+        eyebrow: 'GRUPO GILANT',
+        description: '',
+        buttonText: '',
+        buttonUrl: '',
     },
 )
+
+// El banner del admin manda; si no existe, se usan los textos de la página.
+const content = computed(() => ({
+    eyebrow: props.banner?.subtitle || props.eyebrow,
+    title: props.banner?.title || props.title,
+    description: props.banner?.description || props.description,
+    buttonText: props.banner
+        ? props.banner.button_text
+        : props.buttonText,
+    buttonUrl: props.banner ? props.banner.link_url : props.buttonUrl,
+    newTab: Boolean(props.banner?.open_in_new_tab),
+}))
 
 const heroRef = ref<HTMLElement | null>(null)
 const backgroundRef = ref<HTMLElement | null>(null)
@@ -130,7 +153,7 @@ onUnmounted(() => {
 
         <!-- CONTENIDO -->
         <div
-            v-if="props.banner"
+            v-if="content.title"
             class="gilant-container gilant-hero-container"
         >
             <div class="gilant-hero-content">
@@ -138,42 +161,36 @@ onUnmounted(() => {
                 <!-- SUBTÍTULO -->
                 <div class="gilant-hero-overline">
                     <span class="gilant-hero-overline-line" />
-                    <span>{{ props.banner.subtitle || 'GRUPO GILANT' }}</span>
+                    <span>{{ content.eyebrow }}</span>
                 </div>
 
                 <!-- TÍTULO -->
                 <h1 id="gilant-hero-title" class="gilant-hero-title">
-                    {{ props.banner.title }}
+                    {{ content.title }}
                 </h1>
 
                 <!-- DESCRIPCIÓN -->
                 <p
-                    v-if="props.banner.description"
+                    v-if="content.description"
                     class="gilant-hero-description"
                 >
-                    {{ props.banner.description }}
+                    {{ content.description }}
                 </p>
 
                 <!-- ACCIÓN -->
                 <div
-                    v-if="props.banner.link_url && props.banner.button_text"
+                    v-if="content.buttonUrl && content.buttonText"
                     class="gilant-hero-actions"
                 >
                     <a
                         class="gilant-hero-link"
-                        :href="props.banner.link_url"
-                        :target="
-                            props.banner.open_in_new_tab
-                                ? '_blank'
-                                : undefined
-                        "
+                        :href="content.buttonUrl"
+                        :target="content.newTab ? '_blank' : undefined"
                         :rel="
-                            props.banner.open_in_new_tab
-                                ? 'noopener noreferrer'
-                                : undefined
+                            content.newTab ? 'noopener noreferrer' : undefined
                         "
                     >
-                        <span>{{ props.banner.button_text }}</span>
+                        <span>{{ content.buttonText }}</span>
 
                         <span class="gilant-hero-link-icon">
                             <ArrowRight :size="16" />
@@ -389,11 +406,7 @@ onUnmounted(() => {
 
     color: var(--hero-cream);
 
-    font-family:
-        "Cormorant Garamond",
-        "Bodoni MT",
-        Georgia,
-        serif;
+    font-family: var(--gilant-font-serif);
 
     font-size: clamp(42px, 5.2vw, 72px);
     font-weight: 400;

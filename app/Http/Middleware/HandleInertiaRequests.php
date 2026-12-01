@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\View\Composers\MenuComposer;
+use App\Models\Contact;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -51,6 +52,10 @@ class HandleInertiaRequests extends Middleware
                 || $request->cookie('sidebar_state') === 'true',
 
             'menus' => fn () => app(MenuComposer::class)->getMenus(),
+
+            // Datos de contacto del footer público (tabla contacts).
+            'siteContact' => fn () => Contact::query()
+                ->first(['email', 'phone_primary', 'whatsapp']),
         ];
     }
 }

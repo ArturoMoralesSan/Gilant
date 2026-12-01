@@ -124,7 +124,7 @@ const historyGallery = computed(() => {
         return [
             {
                 id: 'history',
-                title: 'Nuestra historia',
+                title: 'Nuestra historia se construye en obra.',
                 description: props.about?.history ?? '',
                 image: null,
                 alt: 'Historia de Grupo Gilant',
@@ -134,7 +134,7 @@ const historyGallery = computed(() => {
 
     return images.map((image, index) => ({
         id: image.id,
-        title: index === 0 ? 'Nuestra historia' : '',
+        title: index === 0 ? 'Nuestra historia se construye en obra.' : '',
         description: index === 0 ? (props.about?.history ?? '') : '',
         image: image.url,
         alt: image.alt?.trim() || 'Imagen de la historia de Grupo Gilant',
@@ -196,6 +196,9 @@ function getValueIcon(icon?: string | null): LucideIcon {
                 :banner="props.banner"
                 scroll-target="#nosotros"
                 min-height="60vh"
+                title="Más de 10 años construyendo con madera"
+                eyebrow="Nosotros"
+                description="Especialistas en construcción con madera estructural y obra exterior, de la planeación a la instalación."
             />
 
             <!-- INTRODUCCIÓN -->
@@ -210,9 +213,9 @@ function getValueIcon(icon?: string | null): LucideIcon {
                                 CONÓCENOS
                             </span>
 
-                            <h1 class="about-title">
+                            <h2 class="about-title">
                                 Somos <span>Grupo Gilant</span>
-                            </h1>
+                            </h2>
                         </div>
 
                         <div class="intro-content">
@@ -419,10 +422,10 @@ function getValueIcon(icon?: string | null): LucideIcon {
 .about-title {
     margin: 22px 0 0;
     color: var(--page-forest);
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--gilant-font-serif);
     font-size: clamp(2.8rem, 5.5vw, 5.3rem);
-    font-weight: 600;
-    letter-spacing: -0.075em;
+    font-weight: 400;
+    letter-spacing: -0.015em;
     line-height: 1.02;
 }
 
@@ -434,10 +437,10 @@ function getValueIcon(icon?: string | null): LucideIcon {
 .about-heading {
     margin: 18px 0 24px;
     color: var(--page-forest);
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--gilant-font-serif);
     font-size: clamp(2.1rem, 3.8vw, 3.6rem);
-    font-weight: 600;
-    letter-spacing: -0.06em;
+    font-weight: 400;
+    letter-spacing: -0.015em;
     line-height: 1.12;
 }
 
@@ -555,7 +558,7 @@ function getValueIcon(icon?: string | null): LucideIcon {
 
 .purpose-number {
     color: #aab3a4;
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--gilant-font-sans);
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -582,10 +585,10 @@ function getValueIcon(icon?: string | null): LucideIcon {
     z-index: 1;
     margin: 0 0 17px;
     color: var(--page-forest);
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--gilant-font-serif);
     font-size: 1.5rem;
-    font-weight: 650;
-    letter-spacing: -0.045em;
+    font-weight: 400;
+    letter-spacing: -0.015em;
 }
 
 .purpose-card p {
@@ -710,10 +713,10 @@ function getValueIcon(icon?: string | null): LucideIcon {
 .value-card h3 {
     margin: 0 0 13px;
     color: var(--page-forest);
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--gilant-font-serif);
     font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: -0.035em;
+    font-weight: 400;
+    letter-spacing: -0.015em;
 }
 
 .value-card p {

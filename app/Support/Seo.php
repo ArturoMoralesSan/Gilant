@@ -109,6 +109,25 @@ class Seo
     }
 
     /**
+     * Teléfono mexicano en formato internacional (+52 y 10 dígitos).
+     * Ignora extensiones entre paréntesis y el "1" de móvil en desuso.
+     */
+    public static function phone(string $phone): string
+    {
+        $digits = preg_replace('/\D/', '', preg_replace('/\(.*?\)/', '', $phone));
+
+        if (strlen($digits) === 13 && str_starts_with($digits, '521')) {
+            $digits = '52'.substr($digits, 3);
+        }
+
+        if (strlen($digits) === 10) {
+            $digits = '52'.$digits;
+        }
+
+        return '+'.$digits;
+    }
+
+    /**
      * Ficha de negocio local (página de inicio).
      *
      * @return array<string, mixed>
@@ -156,8 +175,8 @@ class Seo
                 'Madera de pino tratada',
                 'Maderas tropicales: tornillo, cumaru, ipe y teca',
             ],
-            'email' => $contact?->email ?: 'gcrosas@gilant.com.mx',
-            'telephone' => '+52 618 835 7190',
+            'email' => $contact?->email ?: 'info@gilant.com.mx',
+            'telephone' => self::phone($contact?->phone_primary ?: '618 189 2080'),
             'sameAs' => array_values(array_filter([
                 $contact?->facebook_url,
                 $contact?->instagram_url,

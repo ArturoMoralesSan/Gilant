@@ -447,7 +447,11 @@ const featuredGallery = computed(() => {
                     </span>
                 </a>
 
-                <div class="gilant-about-signature">
+                <!-- Firma: se omite si el encabezado ya dice "Grupo Gilant". -->
+                <div
+                    v-if="!/grupo gilant/i.test(props.eyebrow || '')"
+                    class="gilant-about-signature"
+                >
                     <span></span>
                     GRUPO GILANT
                 </div>
@@ -572,7 +576,7 @@ const featuredGallery = computed(() => {
 .gilant-section-title {
     margin: 0;
     color: var(--gilant-forest-dark);
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--gilant-font-serif);
     font-size: clamp(32px, 4vw, 48px);
     font-weight: 400;
     line-height: 1.12;
@@ -693,7 +697,7 @@ const featuredGallery = computed(() => {
 .gilant-product-info h3 {
     margin: 0 30px 9px 0;
     color: var(--gilant-cream);
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--gilant-font-serif);
     font-size: 22px;
     font-weight: 400;
 }
@@ -865,7 +869,7 @@ const featuredGallery = computed(() => {
 .gilant-service-content h3 {
     margin: 0 0 6px;
     color: var(--gilant-cream);
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--gilant-font-serif);
     font-size: 20px;
     font-weight: 400;
 }
@@ -988,7 +992,7 @@ const featuredGallery = computed(() => {
     max-width: 520px;
     margin: 0;
     color: var(--gilant-forest-dark);
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--gilant-font-serif);
     font-size: clamp(29px, 3vw, 42px);
     font-weight: 400;
     line-height: 1.08;
@@ -1005,6 +1009,8 @@ const featuredGallery = computed(() => {
 
 .gilant-about-description p {
     margin: 0;
+    /* Respeta los párrafos (saltos de línea) capturados en el admin. */
+    white-space: pre-line;
 }
 
 .gilant-about-action {
@@ -1104,7 +1110,7 @@ const featuredGallery = computed(() => {
 
 .gilant-about-gallery-caption {
     position: absolute;
-    right: 22px;
+    left: 22px;
     bottom: 20px;
     z-index: 2;
     color: var(--gilant-white);
@@ -1282,7 +1288,7 @@ const featuredGallery = computed(() => {
     }
 
     .gilant-about-gallery-caption {
-        right: 15px;
+        left: 15px;
         bottom: 15px;
         font-size: 8px;
     }

@@ -947,11 +947,11 @@ const quotationUrl = computed(
 .product-information h1 {
     margin: 0;
     color: #243b30;
-    font-family: Manrope, sans-serif;
+    font-family: var(--gilant-font-serif);
     font-size: clamp(32px, 4vw, 48px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.12;
-    letter-spacing: -.04em;
+    letter-spacing: -0.015em;
 }
 
 .product-short-description {
@@ -1157,9 +1157,9 @@ const quotationUrl = computed(
     max-width: 570px;
     margin: 0;
     color: #fffefa;
-    font-family: Manrope, sans-serif;
+    font-family: var(--gilant-font-serif);
     font-size: clamp(27px, 4vw, 39px);
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.2;
 }
 

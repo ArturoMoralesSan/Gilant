@@ -204,7 +204,7 @@ onUnmounted(() => {
                 </button>
             </div>
 
-            <div class="gilant-gallery-counter">
+            <div v-if="hasMultipleImages" class="gilant-gallery-counter">
                 {{ String(currentIndex + 1).padStart(2, '0') }}
                 <span>/</span>
                 {{ String(items.length).padStart(2, '0') }}

@@ -1,5 +1,6 @@
 
 <script setup lang="ts">
+import GilantLogoMark from '@/components/GilantLogoMark.vue'
 import { ref, onMounted, onUnmounted, nextTick } from 'vue'
 import { Menu, X } from 'lucide-vue-next'
 
@@ -169,6 +170,8 @@ onUnmounted(() => {
                 aria-label="Grupo Gilant, inicio"
                 @click.prevent="navigateToSection('#inicio')"
             >
+                <GilantLogoMark class="gilant-brand-mark" />
+
                 <span class="gilant-brand-text">
                     GRUPO GILANT
                 </span>
@@ -230,15 +233,23 @@ onUnmounted(() => {
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
+    gap: 12px;
     text-decoration: none;
+}
+
+.gilant-brand-mark {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 auto;
+    color: var(--gilant-gold);
 }
 
 .gilant-brand-text {
     color: #fffefa;
-    font-family: Manrope, sans-serif;
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: .12em;
+    font-family: var(--gilant-font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .22em;
     white-space: nowrap;
 }
 
@@ -262,7 +273,12 @@ onUnmounted(() => {
 
 @media (max-width: 600px) {
     .gilant-brand-text {
-        font-size: 17px;
+        font-size: 13px;
+    }
+
+    .gilant-brand-mark {
+        width: 26px;
+        height: 26px;
     }
 }
 </style>
