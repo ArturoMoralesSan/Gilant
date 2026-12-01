@@ -154,7 +154,7 @@ function clearSearch() {
                         </p>
 
                         <h2
-                            class="mt-4 text-3xl font-medium tracking-tight text-[#25352d] sm:text-4xl lg:text-5xl"
+                            class="mt-4 text-3xl font-normal tracking-tight text-[#25352d] [font-family:var(--gilant-font-serif)] sm:text-4xl lg:text-5xl"
                         >
                             ¿Cómo podemos ayudarte?
                         </h2>
@@ -162,9 +162,8 @@ function clearSearch() {
                         <p
                             class="mx-auto mt-5 max-w-2xl text-sm leading-8 text-[#718075] sm:text-base"
                         >
-                            Encuentra respuestas sobre nuestros productos,
-                            materiales, servicios y soluciones para tus
-                            proyectos.
+                            Encuentra respuestas sobre nuestros servicios,
+                            maderas, forma de trabajo y cotizaciones.
                         </p>
                     </div>
 

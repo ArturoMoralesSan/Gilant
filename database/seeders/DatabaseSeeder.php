@@ -18,6 +18,10 @@ class DatabaseSeeder extends Seeder
             RolesAndPermissionsSeeder::class,
             MenuSeeder::class,
             UserSeeder::class,
+
+            // Contenido del sitio de Grupo Gilant (idempotentes).
+            GilantPortfolioSeeder::class,
+            GilantFaqSeeder::class,
         ]);
     }
 }

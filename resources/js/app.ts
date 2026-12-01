@@ -26,6 +26,7 @@ createInertiaApp({
             case name === 'Projects':
             case name === 'ProjectShow':
             case name === 'Faqs':
+            case name === 'Error':
                 return null
 
             case name.startsWith('auth/'):

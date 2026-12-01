@@ -259,7 +259,7 @@ return [
          */
 
         'models' => [
-            App\Models\Product::class,
+            // Product se omite: Grupo Gilant no publica catálogo de productos.
             App\Models\Service::class,
             App\Models\Project::class,
         ],
@@ -278,11 +278,6 @@ return [
                 'url' => '/nosotros',
                 'priority' => 0.8,
                 'changefreq' => 'monthly',
-            ],
-            [
-                'url' => '/productos',
-                'priority' => 0.9,
-                'changefreq' => 'weekly',
             ],
             [
                 'url' => '/servicios',

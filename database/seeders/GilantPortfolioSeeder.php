@@ -20,18 +20,47 @@ class GilantPortfolioSeeder extends Seeder
     {
         // Nosotros
         $about = About::updateOrCreate(['id' => 1], [
-            'who_we_are' => "En Grupo Gilant del Noroeste, S.A. de C.V. somos especialistas en la construcción con madera estructural y en proyectos de obra exterior. Combinamos experiencia, conocimiento técnico y un profundo respeto por la naturaleza para crear estructuras sólidas, funcionales y de gran belleza.\n\nTrabajamos con maderas de alta calidad, diseño personalizado y un equipo comprometido con la excelencia en cada proyecto, desde la planeación hasta la instalación.",
-            'history' => 'Construimos con madera donde la arquitectura se encuentra con la naturaleza.',
+            'who_we_are' => "En Grupo Gilant del Noroeste, S.A. de C.V. somos especialistas en la construcción con madera estructural y en proyectos de obra exterior. Combinamos experiencia, conocimiento técnico y un profundo respeto por la naturaleza para crear estructuras sólidas, funcionales y de gran belleza.\n\nTrabajamos con maderas de alta calidad, diseño personalizado y un equipo comprometido con la excelencia en cada proyecto, desde la planeación hasta la instalación.\n\nContamos con más de 10 años de experiencia y proyectos en Cancún, Yucatán, Oaxaca, Baja California, Nayarit, Valle de Bravo, Mazatlán, Durango y zonas serranas. Hemos trabajado para hoteles, resorts y desarrollos turísticos y residenciales, y colaboramos con despachos privados de arquitectura.",
+            'history' => implode("\n\n", [
+                'En Grupo Gilant, nuestra trayectoria se ha formado trabajando con madera y enfrentando los retos de cada proyecto. Cada estructura montada, cada unión resuelta y cada obra entregada han fortalecido nuestra experiencia y nuestra manera de construir: con conocimiento técnico, precisión y compromiso.',
+                'Hemos participado en proyectos de decks, pérgolas, muelles, andadores, puentes y estructuras de madera de gran formato. Esa diversidad nos ha permitido trabajar en distintos terrenos y condiciones, entender las exigencias de la madera en exteriores y desarrollar soluciones acordes con cada obra.',
+                'Conocemos la madera desde su selección y preparación hasta su montaje y conservación. Combinamos el oficio de trabajarla con la planeación y la coordinación técnica que requiere cada estructura, cuidando tanto los elementos que quedan a la vista como los que sostienen el conjunto.',
+                'Seguimos construyendo nuestra historia con la misma convicción: el carácter de una empresa se demuestra en su trabajo. Y el nuestro está en cada proyecto que llevamos a obra.',
+            ]),
         ]);
 
+        // Valores del portafolio. El ícono debe existir en iconMap de About.vue.
         $values = [
-            'Experiencia en madera',
-            'Fabricación y montaje',
-            'Calidad y durabilidad',
-            'Compromiso con el medio',
+            [
+                'name' => 'Experiencia en madera',
+                'description' => 'Más de 10 años construyendo con madera estructural y obra exterior en distintos terrenos y condiciones.',
+                'icon' => 'treedeciduous',
+            ],
+            [
+                'name' => 'Fabricación y montaje',
+                'description' => 'Habilitamos, fabricamos y montamos cada estructura, desde vigas laminadas hasta puentes, muelles y decks.',
+                'icon' => 'factory',
+            ],
+            [
+                'name' => 'Calidad y durabilidad',
+                'description' => 'Maderas de la más alta calidad, seleccionadas para proyectos estructurales y de exterior.',
+                'icon' => 'shieldcheck',
+            ],
+            [
+                'name' => 'Compromiso con el medio',
+                'description' => 'Construimos con respeto por la naturaleza, integrando cada estructura con su entorno.',
+                'icon' => 'leaf',
+            ],
         ];
-        foreach ($values as $i => $name) {
-            $about->values()->updateOrCreate(['name' => $name], ['sort_order' => $i]);
+        foreach ($values as $i => $value) {
+            $about->values()->updateOrCreate(
+                ['name' => $value['name']],
+                [
+                    'description' => $value['description'],
+                    'icon' => $value['icon'],
+                    'sort_order' => $i,
+                ],
+            );
         }
 
         // Líneas de trabajo (servicios y proyectos)
@@ -112,7 +141,7 @@ class GilantPortfolioSeeder extends Seeder
             'RLH Properties · Mandarina',
             'RLH Properties · Mayakoba',
             'Siari · A Ritz-Carlton Reserve',
-            'Médica Ledezma',
+            'Módica Ledezma',
             'Costa Palmas · Four Seasons · Aman',
             'FONATUR',
             'Rosewood Mandarina',
@@ -120,15 +149,20 @@ class GilantPortfolioSeeder extends Seeder
             'Hotel Hacienda Los Cabos',
             'Grand Velas Riviera Maya',
             'Banyan Tree Mayakoba',
+            'Nauka Ritz',
         ];
+
+        // Corrección del nombre (los portafolios dicen "Módica Ledezma").
+        Client::where('name', 'Médica Ledezma')->update(['name' => 'Módica Ledezma']);
+
         foreach ($clients as $name) {
             Client::firstOrCreate(['name' => $name], ['logo' => null]);
         }
 
         // Contacto
         Contact::updateOrCreate(['id' => 1], [
-            'email' => 'gcrosas@gilant.com.mx',
-            'phone_primary' => '618 835 7190 (89)',
+            'email' => 'info@gilant.com.mx',
+            'phone_primary' => '+52 1 618 189 2080',
             'whatsapp' => '618 189 2080',
         ]);
     }

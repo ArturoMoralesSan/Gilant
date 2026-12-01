@@ -370,6 +370,9 @@ public function index(): Response
 
     public function products(): Response
     {
+        // Grupo Gilant no publica catálogo: sin productos activos la página no existe.
+        abort_unless(Product::query()->where('is_active', true)->exists(), 404);
+
         /*
         |--------------------------------------------------------------------------
         | Banner de Productos
